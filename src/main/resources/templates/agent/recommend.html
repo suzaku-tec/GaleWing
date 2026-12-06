@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
 <head>
     <meta charset="UTF-8">
     <title>Agent 作成</title>
@@ -32,6 +32,7 @@
 
                 <h1>Agent 作成</h1>
 
+                <label for="agentList">エージェントリスト</label>
                 <select id="agentList" name="agentList">
                     <option value="">選択してください</option>
                     <option th:each="agent : ${agentList}"
