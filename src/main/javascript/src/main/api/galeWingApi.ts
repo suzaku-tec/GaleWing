@@ -1,5 +1,18 @@
 import axios, { AxiosResponse } from 'axios';
 
+interface Personality {
+    evidenceFocus: string;
+    principleInquiry: string;
+    criticalThinking: string;
+    efficiencyFocus: string;
+    concretenessFocus: string;
+    noiseSensitivity: string;
+    earlyAdopter: string;
+    nicheCuriosity: string;
+    practicalOutput: string;
+    domainDepth: string;
+}
+
 export default class GaleWingApi {
     async getFeedsByCategory(selectedCategoryId: string) {
         const baseUrl = new URL(window.location.href);
@@ -53,6 +66,10 @@ export default class GaleWingApi {
         countSiteUnread: '/site/countUnread',
         relatedLinks: '/relatedLinks',
         functionCtrl: '/functionCtrl/list',
+        createAgent: '/feedAgent/agent/create',
+        agentRecommendFeed: '/feedAgent/agent/recommend/list',
+        agentUpdate: '/feedAgent/agent/update',
+        agentDelete: '/feedAgent/agent/delete',
     };
 
     private static singleton: GaleWingApi;
@@ -331,9 +348,42 @@ export default class GaleWingApi {
         });
     }
 
-    async functionCtrl(): Promise<AxiosResponse<{ id: string, flg: string, detail: string }[]>> {
+    async functionCtrl(role: string, interests: [], personality: any): Promise<AxiosResponse<{ id: string, flg: string, detail: string }[]>> {
         const ajaxUrl = this.getBaseUrl() + this.apiUrls.functionCtrl;
+        return await axios.post(ajaxUrl, {
+            role,
+            interests,
+            personality
+        });
+    }
+
+    async createAgent(): Promise<AxiosResponse> {
+        const ajaxUrl = this.getBaseUrl() + this.apiUrls.createAgent;
         return await axios.post(ajaxUrl);
+    }
+
+    async agentRecommendFeed(agentId: string) {
+        const ajaxUrl = this.getBaseUrl() + this.apiUrls.agentRecommendFeed;
+        return await axios.post(ajaxUrl, {
+            agentId
+        });
+    }
+
+    async agentUpdate(agentId: string, role: string, interests: string[], personality: Personality): Promise<AxiosResponse> {
+        const ajaxUrl = this.getBaseUrl() + this.apiUrls.agentUpdate;
+        return await axios.post(ajaxUrl, {
+            agentId,
+            role,
+            interests,
+            personality
+        });
+    }
+
+    async agentDelete(agentId: string): Promise<AxiosResponse> {
+        const ajaxUrl = this.getBaseUrl() + this.apiUrls.agentDelete;
+        return await axios.post(ajaxUrl, {
+            agentId
+        });
     }
 
     private getBaseUrl(): string {

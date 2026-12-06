@@ -9,7 +9,6 @@
     <link rel="stylesheet" th:href="@{/menu.css}">
     <link rel="stylesheet" th:href="@{/common.css}">
     <link rel="stylesheet" th:href="@{/sidebar.css}">
-    <link rel="stylesheet" th:href="@{/accordion.css}">
     <link rel="stylesheet" th:href="@{/rss.css}">
     <title>GaleWing</title>
 </head>
@@ -115,6 +114,12 @@
                             <i class="fas fa-sync-alt"></i>
                         </span>
                 </button>
+                <button type="button" class="btn btn-outline-secondary" id="readAllShowFeed"
+                        data-shortcut-key="ctrl+alt+r">
+                        <span style="font-size: 2em; color: #33cc99;">
+                           <i class="fas fa-check"></i>
+                        </span>
+                </button>
             </div>
             <div style="margin: 10px">
                 <!-- カスタムヘッダー -->
@@ -122,7 +127,7 @@
                     <div>
                         <label style="font-size: 14px;">
                             Page Size:
-                            <input type="text" id="header-pageSize" size="3"/>
+                            <input type="text" id="header-pageSize" style="min-width: 5ch; field-sizing: content;"/>
                         </label>
                     </div>
 
@@ -136,7 +141,8 @@
                             <i id="header-prevBtn-icon" class="fa-solid fa-chevron-left"
                                style="cursor: pointer;"></i>
                         </button>
-                        Page <input type="text" id="header-nowPage" size="3" aria-label="現在ページ"/>
+                        Page <input type="text" id="header-nowPage" style="min-width: 5ch; field-sizing: content;"
+                                    aria-label="現在ページ"/>
                         <span id="header-pageInfo" style="font-size: 14px; margin: 0 8px;"> of 1 ページ</span>
                         <button id="header-nextBtn" type="button" class="btn btn-outline-primary rounded">
                             <i id="header-nextBtn-icon" class="fa-solid fa-chevron-right"
@@ -153,7 +159,7 @@
                     <div>
                         <label style="font-size: 14px;">
                             Page Size:
-                            <input type="text" id="footer-pageSize" size="3"/>
+                            <input type="text" id="footer-pageSize" style="min-width: 5ch; field-sizing: content;"/>
                         </label>
                     </div>
 
@@ -167,7 +173,8 @@
                             <i id="footer-prevBtn-icon" class="fa-solid fa-chevron-left"
                                style="cursor: pointer;"></i>
                         </button>
-                        Page <input type="text" id="footer-nowPage" size="3" aria-label="現在ページ"/>
+                        Page <input type="text" id="footer-nowPage" style="min-width: 5ch; field-sizing: content;"
+                                    aria-label="現在ページ"/>
                         <span id="footer-pageInfo" style="font-size: 14px; margin: 0 8px;"> of 1 ページ</span>
                         <button id="footer-nextBtn" type="button" class="btn btn-outline-primary rounded">
                             <i id="footer-nextBtn-icon" class="fa-solid fa-chevron-right"

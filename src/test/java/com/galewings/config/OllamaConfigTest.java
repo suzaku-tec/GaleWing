@@ -2,14 +2,14 @@ package com.galewings.config;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.client.RestClient;
 
 class OllamaConfigTest {
     OllamaConfig ollamaConfig = new OllamaConfig();
 
     @Test
-    void testOllamaWebClient() {
-        WebClient result = ollamaConfig.ollamaWebClient();
+    void testOllamaRestClient() {
+        RestClient result = ollamaConfig.ollamaRestClient();
         Assertions.assertNotNull(result);
     }
 }

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agent 作成</title>
+    <script th:src="@{/js/workspace.js}"></script>
+    <script th:src="@{/js/recommend.js}"></script>
+    <link rel="stylesheet" th:href="@{/workspace.css}">
+    <link rel="stylesheet" th:href="@{/menu.css}">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+    <link rel="stylesheet" th:href="@{/rss.css}">
+</head>
+<body>
+
+<!-- ワークスペース -->
+<div th:replace="/menu/workspace"></div>
+<!-- メインコンテンツ -->
+<main class="main-content container-fluid px-0 overflow-hidden">
+
+    <div class="row g-0 p-0">
+        <!-- サイドメニュー(Site List) -->
+        <nav class="sidebar col-md-3" id="sidemenu">
+            <section class="accordion">
+                <div th:replace="menu/agent"></div>
+            </section>
+        </nav>
+
+        <!-- メインメニュー -->
+        <div class="col-md-9" id="mainContent">
+            <div class="m-2">
+
+                <h1>Agent 作成</h1>
+
+                <select id="agentList" name="agentList">
+                    <option value="">選択してください</option>
+                    <option th:each="agent : ${agentList}"
+                            th:value="${agent.agentId}"
+                            th:text="${agent.agentName}"
+                            th:selected="${agent.agentId == selectedCode}">
+                    </option>
+                </select>
+            </div>
+
+            <div style="margin: 10px">
+                <!-- カスタムヘッダー -->
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 16px; background-color: #f8f9fa; border: 1px solid #babfc7; border-bottom: none;">
+                    <div>
+                        <label style="font-size: 14px;">
+                            Page Size:
+                            <input type="text" id="header-pageSize" style="min-width: 5ch; field-sizing: content;"/>
+                        </label>
+                    </div>
+
+                    <div id="header-viewDataInfo"></div>
+
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <button id="header-firstBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="header-firstBtn-icon" class="fa-solid fa-angles-left" style="cursor: pointer;"></i>
+                        </button>
+                        <button id="header-prevBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="header-prevBtn-icon" class="fa-solid fa-chevron-left"
+                               style="cursor: pointer;"></i>
+                        </button>
+                        Page <input type="text" id="header-nowPage" style="min-width: 5ch; field-sizing: content;"
+                                    aria-label="現在ページ"/>
+                        <span id="header-pageInfo" style="font-size: 14px; margin: 0 8px;"> of 1 ページ</span>
+                        <button id="header-nextBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="header-nextBtn-icon" class="fa-solid fa-chevron-right"
+                               style="cursor: pointer;"></i>
+                        </button>
+                        <button id="header-lastBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="header-lastBtn-icon" class="fa-solid fa-angles-right" style="cursor: pointer;"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="wrapper"></div>
+                <!-- カスタムフッター -->
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 16px; background-color: #f8f9fa; border: 1px solid #babfc7; border-top: none;">
+                    <div>
+                        <label style="font-size: 14px;">
+                            Page Size:
+                            <input type="text" id="footer-pageSize" style="min-width: 5ch; field-sizing: content;"/>
+                        </label>
+                    </div>
+
+                    <div id="footer-viewDataInfo"></div>
+
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <button id="footer-firstBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="footer-firstBtn-icon" class="fa-solid fa-angles-left" style="cursor: pointer;"></i>
+                        </button>
+                        <button id="footer-prevBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="footer-prevBtn-icon" class="fa-solid fa-chevron-left"
+                               style="cursor: pointer;"></i>
+                        </button>
+                        Page <input type="text" id="footer-nowPage" style="min-width: 5ch; field-sizing: content;"
+                                    aria-label="現在ページ"/>
+                        <span id="footer-pageInfo" style="font-size: 14px; margin: 0 8px;"> of 1 ページ</span>
+                        <button id="footer-nextBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="footer-nextBtn-icon" class="fa-solid fa-chevron-right"
+                               style="cursor: pointer;"></i>
+                        </button>
+                        <button id="footer-lastBtn" type="button" class="btn btn-outline-primary rounded">
+                            <i id="footer-lastBtn-icon" class="fa-solid fa-angles-right" style="cursor: pointer;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+</body>
+</html>

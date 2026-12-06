@@ -4,6 +4,7 @@ import com.rometools.rome.feed.synd.SyndFeed;
 import com.rometools.rome.io.FeedException;
 import com.rometools.rome.io.SyndFeedInput;
 import com.rometools.rome.io.XmlReader;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -20,7 +21,7 @@ public class FeedFetchService {
      *
      * @param restClient RESTアクセス
      */
-    public FeedFetchService(RestClient restClient) {
+    public FeedFetchService(@Qualifier("commonRestClient") RestClient restClient) {
         this.restClient = restClient;
     }
 
