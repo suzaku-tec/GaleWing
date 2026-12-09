@@ -16,7 +16,7 @@ allprojects {
         lucene_version = "8.11.4"
         springdocOpenApiVersion = "2.8.11"
         sudachi_version = "0.7.5"
-        jsoup_version = "1.23.3"
+        jsoup_version = "1.23.2"
     }
 }
 
@@ -89,7 +89,7 @@ dependencies {
     implementation "com.github.node-gradle:gradle-node-plugin:3.1.0"
 
     // https://mvnrepository.com/artifact/org.jsoup/jsoup
-    implementation 'org.jsoup:jsoup:${jsoup_version}'
+    implementation "org.jsoup:jsoup:${jsoup_version}"
 
     // https://mvnrepository.com/artifact/commons-validator/commons-validator
     implementation 'commons-validator:commons-validator:1.7'
