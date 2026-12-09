@@ -5,7 +5,7 @@ import com.galewings.dto.wordNews.response.WordNewsDto;
 import com.galewings.exception.GaleWingsSystemException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -15,7 +15,7 @@ import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
-@Component
+@Service
 public class WordNewsApiService {
 
     @Value("${wordNews.api-key}")
