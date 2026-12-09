@@ -16,6 +16,8 @@ allprojects {
         lucene_version = "8.11.4"
         springdocOpenApiVersion = "2.8.11"
         sudachi_version = "0.7.5"
+        guava_version = "33.7.2"
+        jsoup_version = "1.23.3"
     }
 }
 
@@ -61,9 +63,9 @@ configurations {
 }
 
 dependencies {
-    implementation "org.springframework.boot:spring-boot-starter-thymeleaf:${springVersion}"
-    implementation "org.springframework.boot:spring-boot-starter-web:${springVersion}"
-    testImplementation "org.springframework.boot:spring-boot-starter-test:${springVersion}"
+    implementation "org.springframework.boot:spring-boot-starter-thymeleaf:"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
 
     implementation 'com.miragesql:miragesql:2.1.2'
     implementation 'org.xerial:sqlite-jdbc:3.42.0.0'
@@ -83,12 +85,12 @@ dependencies {
     implementation 'com.rometools:rome:2.1.0'
 
     // https://mvnrepository.com/artifact/com.google.guava/guava
-    implementation 'com.google.guava:guava:33.2.1-jre'
+    implementation 'com.google.guava:guava:${guava_version}'
 
     implementation "com.github.node-gradle:gradle-node-plugin:3.1.0"
 
     // https://mvnrepository.com/artifact/org.jsoup/jsoup
-    implementation 'org.jsoup:jsoup:1.17.2'
+    implementation 'org.jsoup:jsoup:${jsoup_version}'
 
     // https://mvnrepository.com/artifact/commons-validator/commons-validator
     implementation 'commons-validator:commons-validator:1.7'
