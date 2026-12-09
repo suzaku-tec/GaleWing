@@ -1,6 +1,5 @@
 package com.galewings.task;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.galewings.config.role.RoleProperties;
 import com.galewings.config.role.RoleService;
 import com.galewings.dto.TextJudgeResult;
@@ -40,9 +39,6 @@ class AutoAgentJudgeTaskTest {
 
     @Mock
     RoleService roleService;
-
-    @Mock
-    ObjectMapper objectMapper;
 
     @BeforeEach
     void setUp() {

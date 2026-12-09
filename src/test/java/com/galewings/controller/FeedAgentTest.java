@@ -8,7 +8,6 @@ import com.galewings.dto.input.AgentInfoDto;
 import com.galewings.entity.Agent;
 import com.galewings.entity.Feed;
 import com.galewings.service.ai.FeedAgentService;
-import com.galewings.service.ai.TextJudgeService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -31,9 +30,6 @@ class FeedAgentTest {
 
     @Mock
     FeedAgentService feedAgentService;
-
-    @Mock
-    TextJudgeService textJudgeService;
 
     @Mock
     RoleService roleService;

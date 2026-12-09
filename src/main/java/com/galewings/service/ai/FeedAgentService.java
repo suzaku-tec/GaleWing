@@ -27,9 +27,7 @@ public class FeedAgentService {
         feedAgentRepository.createAgent(id, createAgentDto);
 
         if (createAgentDto.interests != null) {
-            createAgentDto.interests.forEach(interest -> {
-                feedAgentRepository.createInterests(id, interest);
-            });
+            createAgentDto.interests.forEach(interest -> feedAgentRepository.createInterests(id, interest));
         }
     }
 
