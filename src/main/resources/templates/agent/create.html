@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Agent 作成</title>
+    <script th:src="@{/js/workspace.js}"></script>
+    <script th:src="@{/js/agent.js}"></script>
+    <link rel="stylesheet" th:href="@{/workspace.css}">
+    <link rel="stylesheet" th:href="@{/menu.css}">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <link rel="stylesheet" th:href="@{/sidebar.css}">
+</head>
+<body>
+
+<!-- ワークスペース -->
+<div th:replace="/menu/workspace"></div>
+<!-- メインコンテンツ -->
+<main class="main-content container-fluid px-0 overflow-hidden">
+
+    <div class="row g-0 p-0">
+        <!-- サイドメニュー(Site List) -->
+        <nav class="sidebar col-md-3" id="sidemenu">
+            <section class="accordion">
+                <div th:replace="menu/agent"></div>
+            </section>
+        </nav>
+
+        <!-- メインメニュー -->
+        <div class="col-md-9" id="mainContent">
+
+            <div class="m-2">
+
+                <h1>Agent 作成</h1>
+
+                <form th:action="@{/feedAgent/agent/create}"
+                      th:object="${createAgentDto}"
+                      method="post">
+
+                    <div class="m-3">
+                        <h2><label for="roleItemSelect">Role</label></h2>
+                        <select id="roleItemSelect" name="role" th:field="*{role}">
+                            <option value="">選択してください</option>
+                            <option th:each="item : ${items}"
+                                    th:value="${item.code}"
+                                    th:text="${item.name}"
+                                    th:selected="${item.code == selectedCode}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="m-3">
+                        <h2><label for="interests">Interests</label></h2>
+                        <input class="form-control" type="text" id="interests">
+
+                        <div id="interestsBadge">
+                        </div>
+                    </div>
+
+                    <div class="m-3">
+                        <h2>Personality</h2>
+
+                        <div class="mb-2">
+                            エビデンス重視度
+                            <div>
+
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.evidenceFocus}"
+                                           value="high"
+                                           id="evidenceFocus-high">
+                                    <label class="form-check-label" for="evidenceFocus-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.evidenceFocus}"
+                                           value="middle"
+                                           id="evidenceFocus-middle">
+                                    <label class="form-check-label" for="evidenceFocus-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.evidenceFocus}"
+                                           value="row"
+                                           id="evidenceFocus-row">
+                                    <label class="form-check-label" for="evidenceFocus-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            原理・構造探究度
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.principleInquiry}"
+                                           value="high"
+                                           id="principleInquiry-high">
+                                    <label class="form-check-label" for="principleInquiry-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.principleInquiry}"
+                                           value="middle"
+                                           id="principleInquiry-middle">
+                                    <label class="form-check-label" for="principleInquiry-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.principleInquiry}"
+                                           value="row"
+                                           id="principleInquiry-row">
+                                    <label class="form-check-label" for="principleInquiry-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            批判的・懐疑的思考度
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.criticalThinking}"
+                                           value="high"
+                                           id="criticalThinking-high">
+                                    <label class="form-check-label" for="criticalThinking-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.criticalThinking}"
+                                           value="middle"
+                                           id="criticalThinking-middle">
+                                    <label class="form-check-label" for="criticalThinking-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.criticalThinking}"
+                                           value="row"
+                                           id="criticalThinking-row">
+                                    <label class="form-check-label" for="criticalThinking-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            要約・タイパ重視度
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.efficiencyFocus}"
+                                           value="high"
+                                           id="efficiencyFocus-high">
+                                    <label class="form-check-label" for="efficiencyFocus-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.efficiencyFocus}"
+                                           value="middle"
+                                           id="efficiencyFocus-middle">
+                                    <label class="form-check-label" for="efficiencyFocus-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.efficiencyFocus}"
+                                           value="row"
+                                           id="efficiencyFocus-row">
+                                    <label class="form-check-label" for="efficiencyFocus-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            具体性・実践重視度
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.concretenessFocus}"
+                                           value="high"
+                                           id="concretenessFocus-high">
+                                    <label class="form-check-label" for="concretenessFocus-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.concretenessFocus}"
+                                           value="middle"
+                                           id="concretenessFocus-middle">
+                                    <label class="form-check-label" for="concretenessFocus-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.concretenessFocus}"
+                                           value="row"
+                                           id="concretenessFocus-row">
+                                    <label class="form-check-label" for="concretenessFocus-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            ノイズ・商業性への拒否感度
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.noiseSensitivity}"
+                                           value="high"
+                                           id="noiseSensitivity-high">
+                                    <label class="form-check-label" for="noiseSensitivity-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.noiseSensitivity}"
+                                           value="middle"
+                                           id="noiseSensitivity-middle">
+                                    <label class="form-check-label" for="noiseSensitivity-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.noiseSensitivity}"
+                                           value="row"
+                                           id="noiseSensitivity-row">
+                                    <label class="form-check-label" for="noiseSensitivity-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            最新トレンド志向
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.earlyAdopter}"
+                                           value="high"
+                                           id="earlyAdopter-high">
+                                    <label class="form-check-label" for="earlyAdopter-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.earlyAdopter}"
+                                           value="middle"
+                                           id="earlyAdopter-middle">
+                                    <label class="form-check-label" for="earlyAdopter-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.earlyAdopter}"
+                                           value="row"
+                                           id="earlyAdopter-row">
+                                    <label class="form-check-label" for="earlyAdopter-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            ニッチ・独自性志向
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.nicheCuriosity}"
+                                           value="high"
+                                           id="nicheCuriosity-high">
+                                    <label class="form-check-label" for="nicheCuriosity-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.nicheCuriosity}"
+                                           value="middle"
+                                           id="nicheCuriosity-middle">
+                                    <label class="form-check-label" for="nicheCuriosity-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.nicheCuriosity}"
+                                           value="row"
+                                           id="nicheCuriosity-row">
+                                    <label class="form-check-label" for="nicheCuriosity-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            実利・アウトプット連動度
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.practicalOutput}"
+                                           value="high"
+                                           id="practicalOutput-high">
+                                    <label class="form-check-label" for="practicalOutput-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.practicalOutput}"
+                                           value="middle"
+                                           id="practicalOutput-middle">
+                                    <label class="form-check-label" for="practicalOutput-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.practicalOutput}"
+                                           value="row"
+                                           id="practicalOutput-row">
+                                    <label class="form-check-label" for="practicalOutput-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            専門深掘り志向
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.domainDepth}"
+                                           value="high"
+                                           id="domainDepth-high">
+                                    <label class="form-check-label" for="domainDepth-high">high</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.domainDepth}"
+                                           value="middle"
+                                           id="domainDepth-middle">
+                                    <label class="form-check-label" for="domainDepth-middle">middle</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio"
+                                           th:field="*{personality.domainDepth}"
+                                           value="row"
+                                           id="domainDepth-row">
+                                    <label class="form-check-label" for="domainDepth-row">row</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="createAgent" type="button" class="btn btn-primary">作成</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

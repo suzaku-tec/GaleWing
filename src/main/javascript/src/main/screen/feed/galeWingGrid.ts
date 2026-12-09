@@ -45,34 +45,25 @@ export default class GaleWingGrid {
   static getInstance() {
     if (!this.singleton) {
       this.singleton = new GaleWingGrid();
-      this.singleton.setupGrid();
     }
 
     return this.singleton;
   }
 
-  private async setupGrid() {
-    const api = GaleWingApi.getInstance();
-    const res = await api.getFeedList();
-    const functionCtrlList = await api.functionCtrl();
-    functionCtrlList.data.forEach((ctrl) => {
-      if (ctrl.id === 'relatedLink') {
-        GaleWingGrid.relatedLinkOpenFlg = ctrl.flg === '1';
-      }
-    });
+  async setupGrid(data?: RowData[]) {
     const setting = new SettingApi();
     await setting.init();
     setting.outputLog();
     const limit = Number(setting.get('feed_rows'));
 
-    console.log('GaleWingGrid setupGrid res.data:', res.data);
+    console.log('GaleWingGrid setupGrid res.data:', data);
 
     const gridOptions: GridOptions = {
       pagination: true,
       paginationPageSize: limit,
       suppressPaginationPanel: true,
       domLayout: "autoHeight",
-      rowData: res.data,
+      rowData: data,
       rowHeight: 40,
       columnDefs: [
         {
@@ -149,7 +140,7 @@ export default class GaleWingGrid {
     });
   }
 
-  setupGridHeaderButtonEvents() {
+  private setupGridHeaderButtonEvents() {
     // 各種ボタンの初期化
     const headerFirstBtn = document.getElementById('header-firstBtn');
     headerFirstBtn.addEventListener('click', () => {
@@ -315,7 +306,7 @@ export default class GaleWingGrid {
     let count = 0;
     this.gridApi.forEachNode(() => count++);
     const start = (currentPage - 1) * this.gridApi.getGridOption('paginationPageSize') + 1;
-    const end = Math.min(currentPage * this.gridApi.getGridOption('paginationPageSize'), this.gridApi.paginationGetTotalPages());
+    const end = Math.min(start + this.gridApi.getGridOption('paginationPageSize') - 1, count);
     return `${start} to ${end} of ${count}`;
   }
 
@@ -365,7 +356,7 @@ export default class GaleWingGrid {
 
   /**
    * 関連リンクを既読にする
-   * 
+   *
    * @param link 対象リンク
    */
   private async readRelatedLink(link: string): Promise<void> {

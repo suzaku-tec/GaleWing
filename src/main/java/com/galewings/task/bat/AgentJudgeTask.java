@@ -1,0 +1,71 @@
+package com.galewings.task.bat;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.galewings.config.role.RoleProperties;
+import com.galewings.config.role.RoleService;
+import com.galewings.dto.TextJudgeResult;
+import com.galewings.dto.ai.agent.PersonalityDto;
+import com.galewings.entity.Feed;
+import com.galewings.repository.FeedRepository;
+import com.galewings.service.ai.FeedAgentService;
+import com.galewings.service.ai.TextJudgeService;
+import com.galewings.util.stream.Result;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.List;
+import java.util.Map;
+
+@Component
+public class AgentJudgeTask implements Runnable {
+    private final FeedRepository feedRepository;
+
+    private final TextJudgeService textJudgeService;
+
+    private final FeedAgentService feedAgentService;
+
+    private final RoleService roleService;
+
+    private final ObjectMapper objectMapper;
+
+    public AgentJudgeTask(FeedRepository feedRepository, TextJudgeService textJudgeService, FeedAgentService feedAgentService, RoleService roleService, ObjectMapper objectMapper) {
+        this.feedRepository = feedRepository;
+        this.textJudgeService = textJudgeService;
+        this.feedAgentService = feedAgentService;
+        this.roleService = roleService;
+        this.objectMapper = objectMapper;
+    }
+
+
+    @Override
+    public void run() {
+        LocalDateTime startDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.MIN);
+        LocalDateTime endDateTime = LocalDateTime.now();
+        List<Feed> feedList = feedRepository.selectFeedToRange(startDateTime, endDateTime);
+
+        List<AgentJudgeTask.FeedAgent> list = feedAgentService.selectAllAgent().stream().map(agent -> {
+            String roleName = roleService.findByCode(agent.getAgentRole()).map(RoleProperties.Item::name).orElse(StringUtils.EMPTY);
+            List<String> interests = feedAgentService.selectInterests(agent.getAgentId());
+
+            PersonalityDto personalityDto = Result.runCatching(() -> objectMapper.readValue(agent.getPersonalityTraits(), PersonalityDto.class)).getOrNull();
+
+            return new FeedAgent(agent.getAgentId(), roleName, interests, personalityDto);
+        }).toList();
+
+        feedList.forEach(feed -> {
+            list.forEach(agent -> {
+                Map<String, Map<String, ?>> state = textJudgeService.createState(agent.roleName, agent.interests, feed.title, agent.personalityDto);
+                TextJudgeResult judge = textJudgeService.judge(state);
+                feedAgentService.recommendFeed(agent.agentId, feed.uuid, feed.link, judge.recommended());
+            });
+        });
+
+    }
+
+    private record FeedAgent(String agentId, String roleName, List<String> interests, PersonalityDto personalityDto) {
+    }
+
+}

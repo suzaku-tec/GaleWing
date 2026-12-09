@@ -5,15 +5,15 @@
 </div>
 <ul class="nav flex-column m-o p-3 bg-primary" id="navi" xmlns:th="http://www.thymeleaf.org">
     <li class="nav-item mb-2">
-        <a href="/settings" class="list-group-item">settings</a>
+        <a id="settings-link" href="/settings" class="list-group-item">settings</a>
     </li>
     <li class="nav-item mb-2">
-        <a href="/site/management" class="list-group-item">Site Management</a>
+        <a id="site-management-link" href="/site/management" class="list-group-item">Site Management</a>
     </li>
     <li class="nav-item mb-2">
-        <a class="list-group-item" href="/category">category</a>
+        <a id="category-link" class="list-group-item" href="/category">category</a>
     </li>
     <li class="nav-item mb-2" th:if="${@functionCtrlRepository.getFlg('views-setting') eq '1'}">
-        <a class="list-group-item" href="/views/">views-setting</a>
+        <a id="views-link" class="list-group-item" href="/views/">views-setting</a>
     </li>
 </ul>

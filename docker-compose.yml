@@ -1,4 +1,3 @@
-version: '3'
 services:
   rss-bridge:
     image: rssbridge/rss-bridge:latest
@@ -45,5 +44,25 @@ services:
       - SEARXNG_BASE_URL=http://localhost:18080/
       - SEARXNG_SECRET=${SEARXNG_SECRET}
 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+
 volumes:
   pgdata:
+  von-hf:
+  ollama_data:
+    external: true
+    name: precession-cli_ollama-data

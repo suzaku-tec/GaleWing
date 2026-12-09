@@ -18,7 +18,7 @@ public class NewsApiConfig {
     @Value("${newsapi.url:encoding=none}")
     private String baseUrl;
 
-    @Bean
+    @Bean(name = "customRestClient")
     RestClient customRestClient() {
         var connectionConfig = ConnectionConfig.custom()
                 // TTLを設定

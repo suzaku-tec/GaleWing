@@ -5,8 +5,9 @@ import com.galewings.dto.newsapi.request.OptionalRequestParam;
 import com.galewings.dto.newsapi.response.NewsApiResponseDto;
 import com.galewings.exception.GaleWingsSystemException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 import java.io.IOException;
@@ -14,7 +15,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-@Component
+@Service
 public class NewsApiService {
     @Value("${newsapi.api-key}")
     private String apiKey;
@@ -22,7 +23,7 @@ public class NewsApiService {
     private final RestClient restClient;
 
     @Autowired
-    public NewsApiService(RestClient restClient) {
+    public NewsApiService(@Qualifier("customRestClient") RestClient restClient) {
         this.restClient = restClient;
     }
 

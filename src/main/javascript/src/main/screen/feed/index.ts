@@ -1,33 +1,33 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 // fortawesome
-import {dom, library} from '@fortawesome/fontawesome-svg-core';
+import { dom, library } from '@fortawesome/fontawesome-svg-core';
 import {
-  faAnglesLeft,
-  faAnglesRight,
-  faBackward,
-  faBars,
-  faBookmark,
-  faChartSimple,
-  faCheck,
-  faChevronLeft,
-  faChevronRight,
-  faCogs,
-  faGear,
-  faIdCard,
-  faListCheck,
-  faPlayCircle,
-  faPlus,
-  faRss,
-  faScrewdriverWrench,
-  faSearch,
-  faStepBackward,
-  faSyncAlt,
-  faTh,
-  faWrench,
+    faAnglesLeft,
+    faAnglesRight,
+    faBackward,
+    faBars,
+    faBookmark,
+    faChartSimple,
+    faCheck,
+    faChevronLeft,
+    faChevronRight,
+    faCogs,
+    faGear,
+    faIdCard,
+    faListCheck,
+    faPlayCircle,
+    faPlus,
+    faRss,
+    faScrewdriverWrench,
+    faSearch,
+    faStepBackward,
+    faSyncAlt,
+    faTh,
+    faWrench,
 } from '@fortawesome/free-solid-svg-icons';
 
-import {faYoutube} from '@fortawesome/free-brands-svg-icons';
+import { faYoutube } from '@fortawesome/free-brands-svg-icons';
 import 'gridjs/dist/theme/mermaid.css';
 
 import hideModifier from '@popperjs/core/lib/modifiers/hide';
@@ -48,6 +48,7 @@ import TitleListEvent from '../../events/markdown/titleListEvent';
 import AxiosSetting from '../../setting/AxiosSetting';
 import ReadAllShowFeed from '../../events/readAllShowFeed';
 import UpdateFeed from '../../events/updateFeed';
+import GaleWingApi from '../../api/galeWingApi';
 
 library.add(
     faBars,
@@ -85,7 +86,10 @@ window.onload = async () => {
     axios.defaults.headers.common = AxiosSetting.header;
 
     // grid初期化
-    GaleWingGrid.getInstance();
+    const galeWingGrid = GaleWingGrid.getInstance();
+    const api = GaleWingApi.getInstance();
+    const res = await api.getFeedList();
+    galeWingGrid.setupGrid(res.data);
 
     // init event
     setupEvent();
@@ -164,4 +168,4 @@ function setupSidebar() {
     });
 }
 
-export default {hideModifier};
+export default { hideModifier };

@@ -191,6 +191,11 @@ dependencies {
 
     implementation 'org.springframework.boot:spring-boot-starter-classic'
     testImplementation 'org.springframework.boot:spring-boot-starter-test-classic'
+
+    compileOnly("org.projectlombok:lombok:1.18.48")
+    annotationProcessor("org.projectlombok:lombok:1.18.48")
+
+    testImplementation 'org.springframework.boot:spring-boot-restclient-test'
 }
 
 sonarqube {

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/workspace.js}"></script>
+    <link rel="stylesheet" th:href="@{/workspace.css}">
+    <link rel="stylesheet" th:href="@{/common.css}">
+    <title>GaleWing</title>
+</head>
+<body>
+
+<!-- ワークスペース -->
+<div th:replace="/menu/workspace"></div>
+<!-- メインコンテンツ -->
+<main class="main-content container-fluid px-0 overflow-hidden">
+
+    <div class="row g-0 p-0">
+        <nav class="sidebar col-md-3" id="sidemenu">
+            <section>
+                <input id="view-block" type="checkbox" class="toggle" checked/>
+                <label class="Label" for="view-block">
+                    <p class="h4 mb-0">
+                        View Link
+                    </p>
+                </label>
+                <div class="accordionContent">
+                    <ul class="nav flex-column m-o p-3 bg-primary">
+                        <li class="nav-item">
+                            <div th:each="view: ${viewlist}" class="mb-1">
+                                <th:block th:if="${view.id == identifier}">
+                                    <a class="list-group-item bg-warning menu-link-item"
+                                       th:href="@{/(uuid=${view.id})}">
+                                        [[${view.title}]]
+                                        <span th:id="${view.id} + '_count'"
+                                              class="badge rounded-pill bg-info text-dark"
+                                              th:text="${view.count}"></span></a>
+                                </th:block>
+                                <th:block th:if="${!(view.id == identifier)}">
+                                    <a class="list-group-item menu-link-item" th:href="@{/(uuid=${view.id})}">
+                                        [[${view.title}]]
+                                        <span th:id="${view.id} + '_count'"
+                                              class="badge rounded-pill bg-info text-dark"
+                                              th:text="${view.count}"></span></a>
+                                </th:block>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </nav>
+    </div>
+</main>
+
+</body>
+<div th:replace="modal/modalDialog"/>
+</html>
