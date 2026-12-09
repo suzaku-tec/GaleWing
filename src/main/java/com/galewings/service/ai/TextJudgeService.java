@@ -75,6 +75,20 @@ public class TextJudgeService {
         return toResult(response);
     }
 
+    public Map<String, Map<String, ?>> createState(String roleName, List<String> interests, String title, PersonalityDto preferences) {
+
+        return Map.of(
+                "reader", Map.of(
+                        "role", roleName,
+                        "interests", interests,
+                        "preferences", preferences
+                ),
+                "article", Map.of(
+                        "body", title
+                )
+        );
+    }
+
     private SystemOneRequest createRequest(String text) {
         return new SystemOneRequest(
                 MODEL,
@@ -123,20 +137,6 @@ public class TextJudgeService {
                                         "false", "一般論、広告、断片、根拠のない主張が中心である"
                                 )
                         )
-                )
-        );
-    }
-
-    public Map<String, Map<String, ?>> createState(String roleName, List<String> interests, String title, PersonalityDto preferences) {
-
-        return Map.of(
-                "reader", Map.of(
-                        "role", roleName,
-                        "interests", interests,
-                        "preferences", preferences
-                ),
-                "article", Map.of(
-                        "body", title
                 )
         );
     }

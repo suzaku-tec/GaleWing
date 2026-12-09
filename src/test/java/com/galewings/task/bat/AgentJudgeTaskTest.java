@@ -1,0 +1,70 @@
+package com.galewings.task.bat;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.galewings.config.role.RoleProperties;
+import com.galewings.config.role.RoleService;
+import com.galewings.dto.TextJudgeResult;
+import com.galewings.entity.Agent;
+import com.galewings.entity.Feed;
+import com.galewings.repository.FeedRepository;
+import com.galewings.service.ai.FeedAgentService;
+import com.galewings.service.ai.TextJudgeService;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+class AgentJudgeTaskTest {
+
+    @InjectMocks
+    AgentJudgeTask agentJudgeTask;
+
+    @Mock
+    FeedRepository feedRepository;
+
+    @Mock
+    TextJudgeService textJudgeService;
+
+    @Mock
+    FeedAgentService feedAgentService;
+
+    @Mock
+    RoleService roleService;
+
+    @Mock
+    ObjectMapper objectMapper;
+
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+    }
+
+    @Test
+    void run() {
+        Feed feed = new Feed();
+        Agent agent = new Agent();
+        RoleProperties.Item item = new RoleProperties.Item("test-code", "test-name");
+
+        when(feedRepository.selectFeedToRange(any(), any())).thenReturn(List.of(feed));
+        when(feedAgentService.selectAllAgent()).thenReturn(List.of(agent));
+        when(roleService.findByCode(any())).thenReturn(Optional.of(item));
+        when(feedAgentService.selectInterests(any())).thenReturn(List.of("test-interests"));
+        when(textJudgeService.createState(any(), any(), any(), any())).thenReturn(new HashMap<>());
+        when(textJudgeService.judge(any(Map.class))).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
+        doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
+
+        agentJudgeTask.run();
+
+        verify(feedRepository, times(1)).selectFeedToRange(any(), any());
+        verify(feedAgentService, times(1)).recommendFeed(any(), any(), any(), anyBoolean());
+    }
+}

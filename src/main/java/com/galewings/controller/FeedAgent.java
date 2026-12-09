@@ -4,14 +4,12 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.galewings.annotation.FunctionCtrlAspect;
 import com.galewings.config.role.RoleProperties;
 import com.galewings.config.role.RoleService;
-import com.galewings.dto.TextJudgeResult;
 import com.galewings.dto.ai.agent.CreateAgentDto;
 import com.galewings.dto.ai.agent.PersonalityDto;
 import com.galewings.dto.input.AgentInfoDto;
 import com.galewings.entity.Agent;
 import com.galewings.entity.Feed;
 import com.galewings.service.ai.FeedAgentService;
-import com.galewings.service.ai.TextJudgeService;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
@@ -26,8 +24,6 @@ import java.util.Map;
 @FunctionCtrlAspect("feedAgent")
 @Transactional
 public class FeedAgent {
-
-    private final TextJudgeService textJudgeService;
 
     private final RoleService roleService;
 
@@ -46,8 +42,7 @@ public class FeedAgent {
         }
     }
 
-    public FeedAgent(TextJudgeService textJudgeService, RoleService roleService, FeedAgentService feedAgentService) {
-        this.textJudgeService = textJudgeService;
+    public FeedAgent(RoleService roleService, FeedAgentService feedAgentService) {
         this.roleService = roleService;
         this.feedAgentService = feedAgentService;
     }
@@ -121,20 +116,8 @@ public class FeedAgent {
 
     @PostMapping("/agent/info")
     @ResponseBody
-    public FeedAgent getAgentInfo(@RequestBody AgentInfoDto agentInfo) {
+    public Agent getAgentInfo(@RequestBody AgentInfoDto agentInfo) {
         return feedAgentService.selectAgent(agentInfo.getAgentId());
-    }
-
-    @PostMapping("/agent/test")
-    @ResponseBody
-    public TextJudgeResult agentTest(@RequestBody Map<String, String> request) {
-        String text = request.get("text");
-
-        if (text == null || text.isBlank()) {
-            throw new IllegalArgumentException("textは必須です。");
-        }
-
-        return textJudgeService.judge(text);
     }
 
 }

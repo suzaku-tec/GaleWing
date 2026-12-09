@@ -1,7 +1,6 @@
 package com.galewings.service.ai;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.galewings.controller.FeedAgent;
 import com.galewings.dto.ai.agent.CreateAgentDto;
 import com.galewings.dto.input.AgentInfoDto;
 import com.galewings.entity.Agent;
@@ -46,7 +45,7 @@ public class FeedAgentService {
         feedAgentRepository.insertRecommnd(agentId, feedId, link, judge);
     }
 
-    public FeedAgent selectAgent(String agentId) {
+    public Agent selectAgent(String agentId) {
         return feedAgentRepository.selectAgent(agentId);
     }
 

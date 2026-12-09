@@ -2,7 +2,6 @@ package com.galewings.repository;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.galewings.controller.FeedAgent;
 import com.galewings.dto.ai.agent.CreateAgentDto;
 import com.galewings.dto.input.AgentInfoDto;
 import com.galewings.entity.Agent;
@@ -68,10 +67,10 @@ public class FeedAgentRepository {
         return sqlManager.getResultList(String.class, new ClasspathSqlResource("sql/feedAgent/select_interests.sql"), param);
     }
 
-    public FeedAgent selectAgent(String agentId) {
+    public Agent selectAgent(String agentId) {
         Map<String, Object> param = new HashMap<>();
         param.put(COLUMN_AGENT_ID, agentId);
-        return sqlManager.getSingleResult(FeedAgent.class, new ClasspathSqlResource("sql/feedAgent/select_agent.sql"), param);
+        return sqlManager.getSingleResult(Agent.class, new ClasspathSqlResource("sql/feedAgent/select_agent.sql"), param);
     }
 
     public List<Feed> selectRecommendFeed(String agentId) {

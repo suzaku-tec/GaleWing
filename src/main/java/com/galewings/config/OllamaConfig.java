@@ -10,8 +10,8 @@ import org.springframework.web.client.RestClient;
 public class OllamaConfig {
 
     @Bean(name = "ollamaRestClient")
-    public RestClient ollamaRestClient() {
-        return RestClient.builder()
+    public RestClient ollamaRestClient(RestClient.Builder builder) {
+        return builder
                 .baseUrl("http://localhost:11434") // Ollama API
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .build();
