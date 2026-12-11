@@ -11,6 +11,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
@@ -43,7 +44,7 @@ public class WordNewsApiService {
         String sb = apiDomainUrl + "/top-news?source-country=" + country +
                 "&language=ja&date=" + now;
 
-        URL url = new URL(sb);
+        URL url = URI.create(sb).toURL();
         HttpURLConnection connection = createConnection(url);
 
         connection.setRequestMethod("GET");

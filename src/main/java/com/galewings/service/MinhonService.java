@@ -25,10 +25,13 @@ public class MinhonService {
     private static final String ENGINE_EN_JA = "generalNT_en_ja";
     private static final AtomicReference<String> accessToken = new AtomicReference<>();
     private static final Object lock = new Object();
+
     @Value("${minhon.client-id}")
     private String key;
+
     @Value("${minhon.client-secret}")
     private String secret;
+
     @Value("${minhon.name}")
     private String name;
 

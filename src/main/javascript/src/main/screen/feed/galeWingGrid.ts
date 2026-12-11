@@ -33,8 +33,6 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 export default class GaleWingGrid {
   private static singleton: GaleWingGrid;
 
-  private static relatedLinkOpenFlg: boolean = false;
-
   private constructor() {
   }
 
@@ -87,7 +85,7 @@ export default class GaleWingGrid {
         const rowNode = event.node;
         rowNode.setDataValue('readed', true);
 
-        this.readRow(event.data.link, rowNode, true, GaleWingGrid.relatedLinkOpenFlg);
+        this.readRow(event.data.link, rowNode, true, true);
       },
       onGridReady: () => this.updatePaginationUI(),
       onPaginationChanged: () => this.updatePaginationUI(),
@@ -346,8 +344,15 @@ export default class GaleWingGrid {
 
     if (isRelatedLinkOpen) {
       const res = await galeWingApi.relatedLinks(link, 0.4);
+      const relatedLinkSet = new Set<string>();
       await Promise.allSettled(
         res.data.map(async (relatedLink: { link: string }) => {
+          if (relatedLinkSet.has(relatedLink.link)) {
+            console.info(`Duplicate related link found: ${relatedLink.link}, skipping.`);
+            await this.readRelatedLink(relatedLink.link, false);
+            return;
+          }
+          relatedLinkSet.add(relatedLink.link);
           await this.readRelatedLink(relatedLink.link);
         })
       );
@@ -359,9 +364,11 @@ export default class GaleWingGrid {
    *
    * @param link 対象リンク
    */
-  private async readRelatedLink(link: string): Promise<void> {
+  private async readRelatedLink(link: string, isOpen: boolean = true): Promise<void> {
     console.log(`Reading related link: ${link}`);
-    window.open(link, "_blank", "noopener,noreferrer");
+    if (isOpen) {
+      window.open(link, "_blank", "noopener,noreferrer");
+    }
 
     const galeWingApi = GaleWingApi.getInstance();
     await galeWingApi.read(link);

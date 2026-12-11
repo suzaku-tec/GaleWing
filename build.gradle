@@ -21,7 +21,12 @@ allprojects {
 }
 
 ext {
-    set('springAiVersion', '1.1.4')
+    set('springAiVersion', '2.0.3')
+    set('tomcat.version', '11.0.29')
+    set('netty.version', '4.2.22.Final')
+    set('thymeleaf.version', '3.1.6.RELEASE')
+    set('commons-codec.version', '1.23.0')
+    set('hibernate.version', '7.4.17.Final')
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -92,7 +97,7 @@ dependencies {
     implementation "org.jsoup:jsoup:${jsoup_version}"
 
     // https://mvnrepository.com/artifact/commons-validator/commons-validator
-    implementation 'commons-validator:commons-validator:1.7'
+    implementation 'commons-validator:commons-validator:1.11.0'
 
     // https://mvnrepository.com/artifact/com.atilika.kuromoji/kuromoji-ipadic
     implementation 'com.atilika.kuromoji:kuromoji-ipadic:0.9.0'
@@ -179,7 +184,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-webflux:${springVersion}"
 
     // PostgreSQL用ドライバを追加
-    runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'org.postgresql:postgresql:42.7.15'
 
     // その他 Spring Data JPA などの既存設定はそのまま
     implementation "org.springframework.boot:spring-boot-starter-data-jpa:${springVersion}"
