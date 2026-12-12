@@ -32,16 +32,14 @@
 
                 <h1>Agent 作成</h1>
 
-                <form th:action="@{/feedAgent/agent/create}"
-                      method="post">
+                <form method="post">
 
                     <label for="agentList">エージェントリスト</label>
                     <select id="agentList" name="agentList" th:field="*{agentList}">
                         <option value="">選択してください</option>
                         <option th:each="agent : ${agentList}"
                                 th:value="${agent.agentId}"
-                                th:text="${agent.agentName}"
-                                th:selected="${agent.agentId == selectedCode}">
+                                th:text="${agent.agentName}">
                         </option>
                     </select>
                 </form>
@@ -55,8 +53,7 @@
                         <option value="">選択してください</option>
                         <option th:each="item : ${items}"
                                 th:value="${item.code}"
-                                th:text="${item.name}"
-                                th:selected="${item.code == selectedCode}">
+                                th:text="${item.name}">
                         </option>
                     </select>
                 </div>

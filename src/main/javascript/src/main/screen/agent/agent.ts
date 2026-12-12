@@ -1,4 +1,3 @@
-import GaleWingApi from "../../api/galeWingApi";
 
 window.addEventListener('load', () => {
   document.getElementById('interests').addEventListener('keydown', e => {
