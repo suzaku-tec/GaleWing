@@ -17,6 +17,7 @@ window.addEventListener('load', () => {
 
     const spanEl = createBadge(interestsEl.value);
     interestsBadge.appendChild(spanEl);
+    interestsEl.value = ''; // Clear the input field after adding the badge
   });
 
   document.getElementById("createAgent").addEventListener("click", () => {
@@ -24,40 +25,12 @@ window.addEventListener('load', () => {
     form.submit();
   });
 
-  document.getElementById("updateAgent").addEventListener("click", () => {
-    const agentId = (<HTMLInputElement>document.getElementById("agentId")).value;
-    const role = (<HTMLInputElement>document.getElementById("role")).value;
-    const interestsElements = document.getElementsByName("interests");
-    const interests = Array.from(interestsElements).map(el => (<HTMLInputElement>el).value);
-    const personality = {
-      evidenceFocus: (<HTMLInputElement>document.getElementById("evidenceFocus")).value,
-      principleInquiry: (<HTMLInputElement>document.getElementById("principleInquiry")).value,
-      criticalThinking: (<HTMLInputElement>document.getElementById("criticalThinking")).value,
-      efficiencyFocus: (<HTMLInputElement>document.getElementById("efficiencyFocus")).value,
-      concretenessFocus: (<HTMLInputElement>document.getElementById("concretenessFocus")).value,
-      noiseSensitivity: (<HTMLInputElement>document.getElementById("noiseSensitivity")).value,
-      earlyAdopter: (<HTMLInputElement>document.getElementById("earlyAdopter")).value,
-      nicheCuriosity: (<HTMLInputElement>document.getElementById("nicheCuriosity")).value,
-      practicalOutput: (<HTMLInputElement>document.getElementById("practicalOutput")).value,
-      domainDepth: (<HTMLInputElement>document.getElementById("domainDepth")).value
-    };
-    GaleWingApi.getInstance().agentUpdate(agentId, role, interests, personality);
-  });
-
-  document.getElementById("deleteAgent").addEventListener("click", () => {
-    const agentId = (<HTMLInputElement>document.getElementById("agentId")).value;
-    if (!agentId) {
-      alert("Agent ID is required for deletion.");
-      return;
-    }
-    GaleWingApi.getInstance().agentDelete(agentId);
-  });
-
 });
 
 function createBadge(value: string): HTMLSpanElement {
 
   const spanEl = document.createElement("span");
+  spanEl.style = "cursor: pointer;";
   spanEl.classList.add("badge", "text-bg-primary", "rounded-pill");
   spanEl.innerText = value;
   spanEl.addEventListener("click", e => {

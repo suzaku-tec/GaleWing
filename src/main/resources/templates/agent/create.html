@@ -37,6 +37,11 @@
                       method="post">
 
                     <div class="m-3">
+                        <h2><label for="agentName">Agent Name</label></h2>
+                        <input type="text" id="agentName" class="form-control">
+                    </div>
+
+                    <div class="m-3">
                         <h2><label for="roleItemSelect">Role</label></h2>
                         <select id="roleItemSelect" name="role" th:field="*{role}">
                             <option value="">選択してください</option>

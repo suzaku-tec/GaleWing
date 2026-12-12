@@ -13,6 +13,14 @@ interface Personality {
     domainDepth: string;
 }
 
+interface AgentInfo {
+    agentId: string;
+    role: string;
+    agentName: string;
+    interests: string[];
+    personality: Personality;
+}
+
 export default class GaleWingApi {
     async getFeedsByCategory(selectedCategoryId: string) {
         const baseUrl = new URL(window.location.href);
@@ -70,6 +78,7 @@ export default class GaleWingApi {
         agentRecommendFeed: '/feedAgent/agent/recommend/list',
         agentUpdate: '/feedAgent/agent/update',
         agentDelete: '/feedAgent/agent/delete',
+        agentInfo: '/feedAgent/agent/info',
     };
 
     private static singleton: GaleWingApi;
@@ -381,6 +390,13 @@ export default class GaleWingApi {
 
     async agentDelete(agentId: string): Promise<AxiosResponse> {
         const ajaxUrl = this.getBaseUrl() + this.apiUrls.agentDelete;
+        return await axios.post(ajaxUrl, {
+            agentId
+        });
+    }
+
+    async agentInfo(agentId: string): Promise<AxiosResponse<AgentInfo>> {
+        const ajaxUrl = this.getBaseUrl() + this.apiUrls.agentInfo;
         return await axios.post(ajaxUrl, {
             agentId
         });

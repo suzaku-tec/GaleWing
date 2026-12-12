@@ -1,0 +1,1 @@
+delete from agent_interests where agent_id = /*agentId*/''
