@@ -71,9 +71,7 @@ class SettingsControllerTest {
         map.put("1", "2");
         form.setSettings(map);
 
-        assertThrows(GaleWingsZeroUpdateException.class, () -> {
-            settingsController.update(form, null);
-        }, "正常終了してしまいました");
+        assertThrows(GaleWingsZeroUpdateException.class, () -> settingsController.update(form, null), "正常終了してしまいました");
     }
 
     @Test
