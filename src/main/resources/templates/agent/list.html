@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Agent 作成</title>
     <script th:src="@{/js/workspace.js}"></script>
-    <script th:src="@{/js/agent.js}"></script>
+    <script th:src="@{/js/updateAgent.js}"></script>
     <link rel="stylesheet" th:href="@{/workspace.css}">
     <link rel="stylesheet" th:href="@{/menu.css}">
     <link rel="stylesheet" th:href="@{/common.css}">
@@ -32,16 +32,14 @@
 
                 <h1>Agent 作成</h1>
 
-                <form th:action="@{/feedAgent/agent/create}"
-                      method="post">
+                <form method="post">
 
                     <label for="agentList">エージェントリスト</label>
                     <select id="agentList" name="agentList" th:field="*{agentList}">
                         <option value="">選択してください</option>
                         <option th:each="agent : ${agentList}"
                                 th:value="${agent.agentId}"
-                                th:text="${agent.agentName}"
-                                th:selected="${agent.agentId == selectedCode}">
+                                th:text="${agent.agentName}">
                         </option>
                     </select>
                 </form>
@@ -55,8 +53,7 @@
                         <option value="">選択してください</option>
                         <option th:each="item : ${items}"
                                 th:value="${item.code}"
-                                th:text="${item.name}"
-                                th:selected="${item.code == selectedCode}">
+                                th:text="${item.name}">
                         </option>
                     </select>
                 </div>
@@ -323,5 +320,9 @@
         </div>
     </div>
 </main>
+
+<!-- 右上に固定 -->
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+
 </body>
 </html>

@@ -1,9 +1,11 @@
 package com.galewings.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.galewings.ModelMock;
 import com.galewings.config.role.RoleService;
 import com.galewings.dto.ai.agent.CreateAgentDto;
+import com.galewings.dto.ai.agent.PersonalityDto;
 import com.galewings.dto.input.AgentInfoDto;
 import com.galewings.entity.Agent;
 import com.galewings.entity.Feed;
@@ -111,15 +113,16 @@ class FeedAgentTest {
     }
 
     @Test
-    void getAgentInfo() {
+    void getAgentInfo() throws JsonProcessingException {
         Agent agent = new Agent();
+        ObjectMapper objectMapper = new ObjectMapper();
+        agent.setPersonalityTraits(objectMapper.writeValueAsString(new PersonalityDto()));
         when(feedAgentService.selectAgent(any())).thenReturn(agent);
         AgentInfoDto aid = new AgentInfoDto();
 
-        Agent agentInfo = feedAgent.getAgentInfo(aid);
+        AgentInfoDto agentInfo = feedAgent.getAgentInfo(aid);
 
         assertNotNull(agentInfo);
-        assertEquals(agentInfo, agent);
     }
 
 }

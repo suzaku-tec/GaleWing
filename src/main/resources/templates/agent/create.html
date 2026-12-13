@@ -37,13 +37,17 @@
                       method="post">
 
                     <div class="m-3">
+                        <h2><label for="agentName">Agent Name</label></h2>
+                        <input type="text" id="agentName" name="agentName" class="form-control">
+                    </div>
+
+                    <div class="m-3">
                         <h2><label for="roleItemSelect">Role</label></h2>
                         <select id="roleItemSelect" name="role" th:field="*{role}">
                             <option value="">選択してください</option>
                             <option th:each="item : ${items}"
                                     th:value="${item.code}"
-                                    th:text="${item.name}"
-                                    th:selected="${item.code == selectedCode}">
+                                    th:text="${item.name}">
                             </option>
                         </select>
                     </div>

@@ -39,6 +39,7 @@ const config = {
     workspace: './src/main/screen/workspace.ts',
     agent: './src/main/screen/agent/agent.ts',
     recommend: './src/main/screen/agent/recommend.ts',
+    updateAgent: './src/main/screen/agent/updateAgent.ts',
   },
   output: {
     path: _resolve(__dirname, 'dist'),

@@ -1,6 +1,7 @@
 package com.galewings.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.galewings.annotation.FunctionCtrlAspect;
 import com.galewings.config.role.RoleProperties;
 import com.galewings.config.role.RoleService;
@@ -110,14 +111,30 @@ public class FeedAgent {
     @GetMapping("/agent/list")
     public String agentList(Model model) {
         List<Agent> list = feedAgentService.selectAllAgent();
+        Map<String, RoleProperties.Group> groups = roleService.groups();
+        List<RoleProperties.Item> roleList = groups.entrySet().stream().flatMap(e -> e.getValue().items().stream()).toList();
+        model.addAttribute("items", roleList);
         model.addAttribute("agentList", list);
         return "agent/list";
     }
 
     @PostMapping("/agent/info")
     @ResponseBody
-    public Agent getAgentInfo(@RequestBody AgentInfoDto agentInfo) {
-        return feedAgentService.selectAgent(agentInfo.getAgentId());
+    public AgentInfoDto getAgentInfo(@RequestBody AgentInfoDto agentInfo) throws JsonProcessingException {
+        Agent agent = feedAgentService.selectAgent(agentInfo.getAgentId());
+
+        ObjectMapper mapper = new ObjectMapper();
+        PersonalityDto personalityDto = mapper.readValue(agent.getPersonalityTraits(), PersonalityDto.class);
+
+        agentInfo.setAgentId(agent.getAgentId());
+        agentInfo.setAgentName(agent.getAgentName());
+        agentInfo.setRole(agent.getAgentRole());
+        agentInfo.setPersonality(personalityDto);
+
+        List<String> interests = feedAgentService.selectInterests(agentInfo.getAgentId());
+        agentInfo.setInterests(interests);
+
+        return agentInfo;
     }
 
 }

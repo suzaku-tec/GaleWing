@@ -6,6 +6,7 @@ import com.galewings.dto.ai.agent.CreateAgentDto;
 import com.galewings.dto.input.AgentInfoDto;
 import com.galewings.entity.Agent;
 import com.galewings.entity.Feed;
+import com.galewings.exception.GaleWingsSystemException;
 import com.miragesql.miragesql.ClasspathSqlResource;
 import com.miragesql.miragesql.SqlManager;
 import org.springframework.stereotype.Repository;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Repository;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 @Repository
 public class FeedAgentRepository {
@@ -79,11 +81,27 @@ public class FeedAgentRepository {
         return sqlManager.getResultList(Feed.class, new ClasspathSqlResource("sql/feedAgent/select_recommend_feed.sql"), param);
     }
 
-    public int update(AgentInfoDto agentInfoDto) {
-        Map<String, Object> param = new HashMap<>();
-        param.put(COLUMN_AGENT_ID, agentInfoDto.getAgentId());
-        param.put("agentName", agentInfoDto.agentName);
-        return sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/agent_update.sql"), param);
+    public void update(AgentInfoDto agentInfoDto) {
+        try {
+
+            Map<String, Object> param = new HashMap<>();
+            param.put(COLUMN_AGENT_ID, agentInfoDto.getAgentId());
+            param.put("agentRole", agentInfoDto.role);
+            param.put("personalityTraits", objectMapper.writeValueAsString(agentInfoDto.personality));
+            sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/agent_update.sql"), param);
+
+            sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_agent_all_interest.sql"), param);
+
+            Stream.ofNullable(agentInfoDto.getInterests()).flatMap(List::stream).forEach(interest -> {
+                Map<String, String> paramInterest = new HashMap<>();
+                paramInterest.put(COLUMN_AGENT_ID, agentInfoDto.getAgentId());
+                paramInterest.put("interest", interest);
+                sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/insert_interest.sql"), paramInterest);
+            });
+
+        } catch (JsonProcessingException e) {
+            throw new GaleWingsSystemException(e);
+        }
     }
 
     public void delete(AgentInfoDto agentInfoDto) {
@@ -93,4 +111,5 @@ public class FeedAgentRepository {
         sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/agent_delete_interests.sql"), param);
         sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/agent_delete_feed.sql"), param);
     }
+
 }
