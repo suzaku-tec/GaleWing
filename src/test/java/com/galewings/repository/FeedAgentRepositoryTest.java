@@ -113,9 +113,20 @@ class FeedAgentRepositoryTest {
     void update() {
         when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
 
-        int result = feedAgentRepository.update(new AgentInfoDto());
+        feedAgentRepository.update(new AgentInfoDto());
 
-        assertEquals(0, result);
+        verify(sqlManager, times(2)).executeUpdate(any(), any());
+    }
+
+    @Test
+    void updateInterest() {
+        AgentInfoDto agentInfoDto = new AgentInfoDto();
+        agentInfoDto.setInterests(List.of("test1", "test2"));
+        when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
+
+        feedAgentRepository.update(agentInfoDto);
+
+        verify(sqlManager, times(4)).executeUpdate(any(), any());
     }
 
     @Test

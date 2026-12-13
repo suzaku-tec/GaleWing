@@ -111,15 +111,14 @@ class FeedAgentTest {
     }
 
     @Test
-    void getAgentInfo() {
+    void getAgentInfo() throws JsonProcessingException {
         Agent agent = new Agent();
         when(feedAgentService.selectAgent(any())).thenReturn(agent);
         AgentInfoDto aid = new AgentInfoDto();
 
-        Agent agentInfo = feedAgent.getAgentInfo(aid);
+        AgentInfoDto agentInfo = feedAgent.getAgentInfo(aid);
 
         assertNotNull(agentInfo);
-        assertEquals(agentInfo, agent);
     }
 
 }

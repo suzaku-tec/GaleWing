@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 @Repository
 public class FeedAgentRepository {
@@ -90,7 +91,8 @@ public class FeedAgentRepository {
             sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/agent_update.sql"), param);
 
             sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_agent_all_interest.sql"), param);
-            agentInfoDto.getInterests().forEach(interest -> {
+
+            Stream.ofNullable(agentInfoDto.getInterests()).flatMap(List::stream).forEach(interest -> {
                 Map<String, String> paramInterest = new HashMap<>();
                 paramInterest.put(COLUMN_AGENT_ID, agentInfoDto.getAgentId());
                 paramInterest.put("interest", interest);
