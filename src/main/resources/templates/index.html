@@ -78,18 +78,20 @@
                             <div th:each="site: ${sitelist}">
                                 <th:block th:if="${site.uuid == identifier && site.count > 0}">
                                     <a href="" class="list-group-item bg-warning menu-link-item" th:id="${site.uuid}"
-                                       th:href="@{/(uuid=${site.uuid})}"> <img
-                                            th:src="'data:image/png;base64,' + ${site.faviconBase64}" width="16"
-                                            height="16" alt="アイコン">
+                                       th:href="@{/(uuid=${site.uuid})}">
+                                        <img th:if="${not #strings.isEmpty(site.faviconBase64)}"
+                                             th:src="'data:image/png;base64,' + ${site.faviconBase64}" width="16"
+                                             height="16" alt="アイコン">
                                         [[${site.title}]]：
                                         <span th:id="${site.uuid} + '_count'"
                                               class="badge rounded-pill bg-info text-dark">[[${site.count}]]</span></a>
                                 </th:block>
                                 <th:block th:if="${!(site.uuid == identifier) && site.count > 0}">
                                     <a href="" class="list-group-item menu-link-item" th:id="${site.uuid}"
-                                       th:href="@{/(uuid=${site.uuid})}"> <img
-                                            th:src="'data:image/png;base64,' + ${site.faviconBase64}" width="16"
-                                            height="16" alt="アイコン">
+                                       th:href="@{/(uuid=${site.uuid})}">
+                                        <img th:if="${not #strings.isEmpty(site.faviconBase64)}"
+                                             th:src="'data:image/png;base64,' + ${site.faviconBase64}" width="16"
+                                             height="16" alt="アイコン">
                                         [[${site.title}]]：
                                         <span th:id="${site.uuid} + '_count'"
                                               class="badge rounded-pill bg-info text-dark">[[${site.count}]]</span></a>
