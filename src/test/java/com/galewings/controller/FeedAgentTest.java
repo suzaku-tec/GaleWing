@@ -93,7 +93,7 @@ class FeedAgentTest {
 
     @Test
     void getRecommendList() {
-        when(feedAgentService.selectRecommndFeed(any())).thenReturn(Collections.emptyList());
+        when(feedAgentService.selectRecommendFeed(any())).thenReturn(Collections.emptyList());
 
         List<Feed> result = feedAgent.getRecommendList(new AgentInfoDto());
 

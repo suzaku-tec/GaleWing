@@ -11,6 +11,7 @@ import com.galewings.service.ai.FeedAgentService;
 import com.galewings.service.ai.TextJudgeService;
 import com.galewings.util.stream.Result;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -40,7 +41,7 @@ public class AutoAgentJudgeTask {
         this.objectMapper = objectMapper;
     }
 
-
+    @Scheduled(cron = "${update.agent.cron}")
     public void execute() {
         LocalDateTime startDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.MIN);
         LocalDateTime endDateTime = LocalDateTime.now();
@@ -55,7 +56,10 @@ public class AutoAgentJudgeTask {
             return new FeedAgent(agent.getAgentId(), roleName, interests, personalityDto);
         }).toList();
 
-        feedList.forEach(feed -> {
+        List<String> recomendedFeedList = list.stream().map(feedAgent -> feedAgentService.selectRecommendFeed(feedAgent.agentId))
+                .flatMap(List::stream).map(feed -> feed.link).toList();
+
+        feedList.stream().filter(feed -> !recomendedFeedList.contains(feed.link)).forEach(feed -> {
             list.forEach(agent -> {
                 Map<String, Map<String, ?>> state = textJudgeService.createState(agent.roleName, agent.interests, feed.title, agent.personalityDto);
                 TextJudgeResult judge = textJudgeService.judge(state);
