@@ -49,6 +49,9 @@ class AutoAgentJudgeTaskTest {
     void execute() {
         Feed feed = new Feed();
         Agent agent = new Agent();
+
+        Feed recomendedFeed = new Feed();
+        recomendedFeed.link = "recommended";
         RoleProperties.Item item = new RoleProperties.Item("test-code", "test-name");
 
         when(feedRepository.selectFeedToRange(any(), any())).thenReturn(List.of(feed));
@@ -57,6 +60,7 @@ class AutoAgentJudgeTaskTest {
         when(feedAgentService.selectInterests(any())).thenReturn(List.of("test-interests"));
         when(textJudgeService.createState(any(), any(), any(), any())).thenReturn(new HashMap<>());
         when(textJudgeService.judge(any(Map.class))).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
+        when(feedAgentService.selectRecommendFeed(any())).thenReturn(List.of(recomendedFeed));
         doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
 
         autoAgentJudgeTask.execute();
