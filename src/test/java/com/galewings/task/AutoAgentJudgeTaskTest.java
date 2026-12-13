@@ -54,7 +54,7 @@ class AutoAgentJudgeTaskTest {
         recomendedFeed.link = "recommended";
         RoleProperties.Item item = new RoleProperties.Item("test-code", "test-name");
 
-        when(feedRepository.selectFeedToRange(any(), any())).thenReturn(List.of(feed));
+        when(feedRepository.selectFeedToRange(any(), any())).thenReturn(List.of(feed, recomendedFeed));
         when(feedAgentService.selectAllAgent()).thenReturn(List.of(agent));
         when(roleService.findByCode(any())).thenReturn(Optional.of(item));
         when(feedAgentService.selectInterests(any())).thenReturn(List.of("test-interests"));
