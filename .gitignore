@@ -35,7 +35,6 @@ out/
 
 ### VS Code ###
 .vscode/
-library.db
 /src/main/resources/static/js/
 
 # dotenv environment variables file
@@ -50,8 +49,6 @@ output/*
 
 logs/alog.log
 logs/blog.log
-/customRss.db
-/library.db
 src/main/resources/txt/customRssHtml/*
 htmlReport
 output

@@ -47,7 +47,7 @@ public class FeedAgentService {
         return feedAgentRepository.selectAgent(agentId);
     }
 
-    public List<Feed> selectRecommndFeed(String agentId) {
+    public List<Feed> selectRecommendFeed(String agentId) {
         return feedAgentRepository.selectRecommendFeed(agentId);
     }
 

@@ -105,7 +105,7 @@ public class FeedAgent {
     @PostMapping("/agent/recommend/list")
     @ResponseBody
     public List<Feed> getRecommendList(@RequestBody AgentInfoDto agentInfoDto) {
-        return feedAgentService.selectRecommndFeed(agentInfoDto.getAgentId());
+        return feedAgentService.selectRecommendFeed(agentInfoDto.getAgentId());
     }
 
     @GetMapping("/agent/list")
