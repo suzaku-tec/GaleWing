@@ -15,17 +15,14 @@ import com.galewings.service.filter.ClassificationResult;
 import com.galewings.service.filter.GwRuleBasedNewsClassifier;
 import com.rometools.rome.feed.synd.SyndFeed;
 import com.rometools.rome.io.SyndFeedInput;
+import com.rometools.rome.io.XmlReader;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.Reader;
 import java.net.URI;
 import java.net.URL;
@@ -38,44 +35,40 @@ import java.util.function.Function;
 /**
  *
  */
+@Slf4j
 @Component
 public class AutoUpdateTask {
 
-    /**
-     * SiteRepository
-     */
-    @Autowired
-    SiteRepository siteRepository;
+    private final SiteRepository siteRepository;
 
-    /**
-     * FeedRepository
-     */
-    @Autowired
-    FeedRepository feedRepository;
+    private final FeedRepository feedRepository;
 
-    @Autowired
-    GwDateService gwDateService;
+    private final GwDateService gwDateService;
 
-    @Autowired
-    private GoogleAlertService googleAlertService;
+    private final GoogleAlertService googleAlertService;
 
-    @Autowired
-    private FeedFactoryService feedFactoryService;
+    private final FeedFactoryService feedFactoryService;
 
-    @Autowired
-    private GwRuleBasedNewsClassifier gwRuleBasedNewsClassifier;
+    private final GwRuleBasedNewsClassifier gwRuleBasedNewsClassifier;
 
-    @Autowired
-    private FeedClassificationRepository feedClassificationRepository;
+    private final FeedClassificationRepository feedClassificationRepository;
 
-    private static final Logger logger = LoggerFactory.getLogger(AutoUpdateTask.class);
+    public AutoUpdateTask(SiteRepository siteRepository, FeedRepository feedRepository, GwDateService gwDateService, GoogleAlertService googleAlertService, FeedFactoryService feedFactoryService, GwRuleBasedNewsClassifier gwRuleBasedNewsClassifier, FeedClassificationRepository feedClassificationRepository) {
+        this.siteRepository = siteRepository;
+        this.feedRepository = feedRepository;
+        this.gwDateService = gwDateService;
+        this.googleAlertService = googleAlertService;
+        this.feedFactoryService = feedFactoryService;
+        this.gwRuleBasedNewsClassifier = gwRuleBasedNewsClassifier;
+        this.feedClassificationRepository = feedClassificationRepository;
+    }
 
     @Scheduled(cron = "${update.scheduler.cron}")
     public void allUpdate() {
         // Googleアラート用の更新
         siteRepository.getAllSite()
                 .parallelStream()
-                .filter(site -> googleAlertService.isGoogleAlert(site))
+                .filter(googleAlertService::isGoogleAlert)
                 .forEach(googleAlertService::updateFeed);
 
         siteRepository.getAllSite()
@@ -176,12 +169,12 @@ public class AutoUpdateTask {
             feedClassification.setClassifiedAt(gwDateService.now().format(GwDateService.DateFormat.SQLITE_DATE_FORMAT.dtf));
             feedClassificationRepository.mergeClassification(feedClassification);
         } catch (Exception e) {
-            logger.error("insertFeedClassify error:", e);
+            log.error("insertFeedClassify error:", e);
         }
     }
 
     private Reader readUrlToXmlReader(URL url) throws IOException {
-        return new BufferedReader(new InputStreamReader(url.openStream()));
+        return new XmlReader(url.openStream(), "UTF-8", true);
     }
 
 
