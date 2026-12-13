@@ -32,11 +32,13 @@
 
                 <h1>Agent 作成</h1>
 
-                <form method="post">
+                <form th:action="@{/feedAgent/agent/create}"
+                      th:object="${createAgentDto}"
+                      method="post">
 
                     <div class="m-3">
                         <h2><label for="agentName">Agent Name</label></h2>
-                        <input type="text" id="agentName" class="form-control">
+                        <input type="text" id="agentName" name="agentName" class="form-control">
                     </div>
 
                     <div class="m-3">
