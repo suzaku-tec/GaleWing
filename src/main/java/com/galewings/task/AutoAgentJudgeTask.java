@@ -13,14 +13,17 @@ import com.galewings.util.stream.Result;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
 @Component
+@Transactional
 public class AutoAgentJudgeTask {
 
     private final FeedRepository feedRepository;
@@ -43,8 +46,8 @@ public class AutoAgentJudgeTask {
 
     @Scheduled(cron = "${update.agent.cron}")
     public void execute() {
-        LocalDateTime startDateTime = LocalDateTime.of(LocalDate.now(), LocalTime.MIN);
-        LocalDateTime endDateTime = LocalDateTime.now();
+        LocalDateTime startDateTime = LocalDateTime.of(LocalDate.now(ZoneId.systemDefault()), LocalTime.MIN);
+        LocalDateTime endDateTime = LocalDateTime.now(ZoneId.systemDefault());
         List<Feed> feedList = feedRepository.selectFeedToRange(startDateTime, endDateTime);
 
         List<FeedAgent> list = feedAgentService.selectAllAgent().stream().map(agent -> {
@@ -59,13 +62,11 @@ public class AutoAgentJudgeTask {
         List<String> recomendedFeedList = list.stream().map(feedAgent -> feedAgentService.selectRecommendFeed(feedAgent.agentId))
                 .flatMap(List::stream).map(feed -> feed.link).toList();
 
-        feedList.stream().filter(feed -> !recomendedFeedList.contains(feed.link)).forEach(feed -> {
-            list.forEach(agent -> {
-                Map<String, Map<String, ?>> state = textJudgeService.createState(agent.roleName, agent.interests, feed.title, agent.personalityDto);
-                TextJudgeResult judge = textJudgeService.judge(state);
-                feedAgentService.recommendFeed(agent.agentId, feed.uuid, feed.link, judge.recommended());
-            });
-        });
+        feedList.stream().filter(feed -> !recomendedFeedList.contains(feed.link)).forEach(feed -> list.forEach(agent -> {
+            Map<String, Map<String, ?>> state = textJudgeService.createState(agent.roleName, agent.interests, feed.title, agent.personalityDto);
+            TextJudgeResult judge = textJudgeService.judge(state);
+            feedAgentService.recommendFeed(agent.agentId, feed.uuid, feed.link, judge.recommended());
+        }));
     }
 
     private record FeedAgent(String agentId, String roleName, List<String> interests, PersonalityDto personalityDto) {
