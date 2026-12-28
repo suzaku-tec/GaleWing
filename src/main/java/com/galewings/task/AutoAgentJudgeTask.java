@@ -62,13 +62,11 @@ public class AutoAgentJudgeTask {
         List<String> recomendedFeedList = list.stream().map(feedAgent -> feedAgentService.selectRecommendFeed(feedAgent.agentId))
                 .flatMap(List::stream).map(feed -> feed.link).toList();
 
-        feedList.stream().filter(feed -> !recomendedFeedList.contains(feed.link)).forEach(feed -> {
-            list.forEach(agent -> {
-                Map<String, Map<String, ?>> state = textJudgeService.createState(agent.roleName, agent.interests, feed.title, agent.personalityDto);
-                TextJudgeResult judge = textJudgeService.judge(state);
-                feedAgentService.recommendFeed(agent.agentId, feed.uuid, feed.link, judge.recommended());
-            });
-        });
+        feedList.stream().filter(feed -> !recomendedFeedList.contains(feed.link)).forEach(feed -> list.forEach(agent -> {
+            Map<String, Map<String, ?>> state = textJudgeService.createState(agent.roleName, agent.interests, feed.title, agent.personalityDto);
+            TextJudgeResult judge = textJudgeService.judge(state);
+            feedAgentService.recommendFeed(agent.agentId, feed.uuid, feed.link, judge.recommended());
+        }));
     }
 
     private record FeedAgent(String agentId, String roleName, List<String> interests, PersonalityDto personalityDto) {
