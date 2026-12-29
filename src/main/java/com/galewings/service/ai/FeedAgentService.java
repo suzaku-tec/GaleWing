@@ -58,4 +58,14 @@ public class FeedAgentService {
     public void delete(AgentInfoDto agentInfoDto) {
         feedAgentRepository.delete(agentInfoDto);
     }
+
+    public void deleteReadFeed() {
+        feedAgentRepository.deleteReadFeed();
+
+        feedAgentRepository.refreshFeed();
+    }
+
+    public void deleteOldAgentRecommendFeed(int elapsedDays) {
+        feedAgentRepository.deleteOldAgentRecommendFeed(elapsedDays);
+    }
 }
