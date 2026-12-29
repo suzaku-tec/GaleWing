@@ -144,6 +144,11 @@ export class AgentSettingsPage {
 
   private renderInterests(interests: string[] = []): void {
     const badge = this.interestsBadge;
+
+    while (badge.firstChild) {
+      badge.removeChild(badge.firstChild);
+    }
+
     interests
       .filter(i => !this.badges.hasText(badge, i))
       .forEach(i => badge.appendChild(this.badges.create(i)));
