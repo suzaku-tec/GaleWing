@@ -22,8 +22,8 @@ import org.apache.lucene.search.IndexSearcher;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.search.ScoreDoc;
 import org.apache.lucene.search.TopDocs;
+import org.apache.lucene.store.ByteBuffersDirectory;
 import org.apache.lucene.store.Directory;
-import org.apache.lucene.store.RAMDirectory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,7 +75,7 @@ public class FeedGroupingTask3 implements Runnable {
         }).map(feed -> feed.title).toList();
 
         // 1. インデックスの準備 (メモリ上にインデックスを作成) 💾
-        try (Directory directory = new RAMDirectory()) {
+        try (Directory directory = new ByteBuffersDirectory()) {
 
             Analyzer analyzer = new JapaneseAnalyzer();
 
