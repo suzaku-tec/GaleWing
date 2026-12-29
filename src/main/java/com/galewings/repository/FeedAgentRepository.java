@@ -36,6 +36,7 @@ public class FeedAgentRepository {
         param.put("id", id);
         param.put("personality", objectMapper.writeValueAsString(createAgentDto.personality));
         param.put("agent_role", createAgentDto.role);
+        param.put("agentName", createAgentDto.agentName);
 
         return sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/createAgent.sql"), param);
     }
