@@ -139,4 +139,32 @@ class FeedAgentRepositoryTest {
 
         verify(sqlManager, times(3)).executeUpdate(any(), any());
     }
+
+    @Test
+    void testDeleteReadFeed() {
+        when(sqlManager.executeUpdate(any())).thenReturn(0);
+
+        feedAgentRepository.deleteReadFeed();
+
+        verify(sqlManager, times(1)).executeUpdate(any());
+    }
+
+    @Test
+    void testRefreshFeed() {
+        when(sqlManager.executeUpdate(any())).thenReturn(0);
+
+        feedAgentRepository.refreshFeed();
+
+        verify(sqlManager, times(1)).executeUpdate(any());
+    }
+
+    @Test
+    void testDeleteOldAgentRecommendFeed() {
+        when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
+
+        feedAgentRepository.deleteOldAgentRecommendFeed(1);
+
+        verify(sqlManager, times(1)).executeUpdate(any(), any());
+    }
+
 }

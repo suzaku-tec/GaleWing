@@ -112,4 +112,17 @@ public class FeedAgentRepository {
         sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/agent_delete_feed.sql"), param);
     }
 
+    public void deleteReadFeed() {
+        sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_read_feed.sql"));
+    }
+
+    public void refreshFeed() {
+        sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_refresh_feed.sql"));
+    }
+
+    public void deleteOldAgentRecommendFeed(int elapsedDays) {
+        Map<String, Object> param = new HashMap<>();
+        param.put("elapsedDays", elapsedDays);
+        sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_old_agent_recommend_feed.sql"), param);
+    }
 }
