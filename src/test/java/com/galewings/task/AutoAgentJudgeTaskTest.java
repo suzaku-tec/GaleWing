@@ -18,7 +18,6 @@ import org.mockito.MockitoAnnotations;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -64,7 +63,7 @@ class AutoAgentJudgeTaskTest {
         when(roleService.findByCode(any())).thenReturn(Optional.of(item));
         when(feedAgentService.selectInterests(any())).thenReturn(List.of("test-interests"));
         when(textJudgeService.createState(any(), any(), any(), any())).thenReturn(new HashMap<>());
-        when(textJudgeService.judge(any(Map.class))).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
+        when(textJudgeService.judge(anyMap())).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
         when(feedAgentService.selectRecommendFeed(any())).thenReturn(List.of(recomendedFeed));
         Settings settings = new Settings();
         settings.setting = "1";
