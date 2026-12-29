@@ -12,9 +12,8 @@ import com.galewings.repository.SettingRepository;
 import com.galewings.service.ai.FeedAgentService;
 import com.galewings.service.ai.TextJudgeService;
 import com.galewings.util.stream.Result;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,11 +25,10 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @Component
 @Transactional
 public class AutoAgentJudgeTask {
-
-    private static final Logger logger = LoggerFactory.getLogger(AutoAgentJudgeTask.class);
 
     private final FeedRepository feedRepository;
 
@@ -60,10 +58,10 @@ public class AutoAgentJudgeTask {
         Settings agentFeedDeleteLapsedDays = settingRepository.selectOneFor("agent_feed_delete_lapsed_days");
         String setting = agentFeedDeleteLapsedDays.setting;
         try {
-            feedAgentService.deleteOldAgentRecommendFeed(Integer.valueOf(setting));
+            feedAgentService.deleteOldAgentRecommendFeed(Integer.parseInt(setting));
         } catch (NumberFormatException nfe) {
             // 削除出来ないだけで無害なので、ログ出して処理続行
-            logger.error("not setting for 'agent_feed_delete_lapsed_days'", nfe);
+            log.error("not setting for 'agent_feed_delete_lapsed_days'", nfe);
         }
 
         LocalDateTime startDateTime = LocalDateTime.of(LocalDate.now(ZoneId.systemDefault()), LocalTime.MIN);
