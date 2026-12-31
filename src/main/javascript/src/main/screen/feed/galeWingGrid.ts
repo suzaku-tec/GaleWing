@@ -3,14 +3,14 @@ import SettingApi from '../../api/settingApi';
 import 'ag-grid-community/styles/ag-grid.css';
 import 'ag-grid-community/styles/ag-theme-alpine.css';
 import {
-  AllCommunityModule,
-  CellClickedEvent,
-  createGrid,
-  GridApi,
-  GridOptions,
-  ICellRendererParams,
-  IRowNode,
-  ModuleRegistry,
+    AllCommunityModule,
+    CellClickedEvent,
+    createGrid,
+    GridApi,
+    GridOptions,
+    ICellRendererParams,
+    IRowNode,
+    ModuleRegistry,
 } from 'ag-grid-community';
 import FeedApi from '../../api/disp/feedApi';
 
@@ -70,15 +70,15 @@ export default class GaleWingGrid {
                     wrapText: true,
                     autoHeight: true,
                 },
-                {field: 'link', hide: true},
-                {field: 'uri', hide: true},
-                {field: 'type', hide: true},
-                {field: 'author', hide: true},
-                {field: 'comments', hide: true},
-                {field: 'publishedDate', hide: false},
-                {field: 'uuid', hide: true},
-                {field: 'imageUrl', hide: true},
-                {field: 'readed', hide: true},],
+                { field: 'link', hide: true },
+                { field: 'uri', hide: true },
+                { field: 'type', hide: true },
+                { field: 'author', hide: true },
+                { field: 'comments', hide: true },
+                { field: 'publishedDate', hide: false },
+                { field: 'uuid', hide: true },
+                { field: 'imageUrl', hide: true },
+                { field: 'readed', hide: true },],
             onCellClicked: (event: CellClickedEvent) => {
                 if (event.colDef.field !== 'title') return;
 
@@ -345,6 +345,7 @@ export default class GaleWingGrid {
         if (isRelatedLinkOpen) {
             const res = await galeWingApi.relatedLinks(link, 0.4);
             const relatedLinkSet = new Set<string>();
+            const relatedHostnameSet = new Set<string>();
             await Promise.allSettled(
                 res.data.map(async (relatedLink: { link: string }) => {
                     if (relatedLinkSet.has(relatedLink.link)) {
@@ -352,7 +353,14 @@ export default class GaleWingGrid {
                         await this.readRelatedLink(relatedLink.link, false);
                         return;
                     }
+                    const hostname = new URL(relatedLink.link).hostname;
+                    if (relatedHostnameSet.has(hostname)) {
+                        console.info(`Duplicate related hostname found: ${hostname}, skipping link: ${relatedLink.link}`);
+                        await this.readRelatedLink(relatedLink.link, false);
+                        return;
+                    }
                     relatedLinkSet.add(relatedLink.link);
+                    relatedHostnameSet.add(hostname);
                     await this.readRelatedLink(relatedLink.link);
                 })
             );
