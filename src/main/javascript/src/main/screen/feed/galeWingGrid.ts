@@ -394,7 +394,7 @@ export default class GaleWingGrid {
     const uuid = new URL(window.location.href).searchParams.get("uuid");
     const res = (await GaleWingApi.getInstance().countSiteUnread(uuid)).data;
     res.forEach((countInfo) => {
-      if (!countInfo || !countInfo.uuid || countInfo.count === 0) {
+      if (!countInfo || !countInfo.uuid || countInfo.count < 0) {
         console.info("No countInfo or uuid or count is zero, skipping update.");
         return;
       }
