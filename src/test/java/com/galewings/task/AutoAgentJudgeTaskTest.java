@@ -62,7 +62,7 @@ class AutoAgentJudgeTaskTest {
         when(textJudgeService.judge(anyMap())).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
         when(feedAgentService.selectRecommendFeed(any())).thenReturn(List.of(recomendedFeed));
 
-        doNothing().when(feedAgentService).deleteOldAgentRecommendFeed();
+        doNothing().when(feedAgentService).deleteOldAgentRecommendFeed(3);
         doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
 
         autoAgentJudgeTask.execute();
