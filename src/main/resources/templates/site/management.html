@@ -52,7 +52,7 @@
                     <button type="button" class="btn btn-primary" id="feedUpdate">reload&update</button>
                 </div>
                 <div class="content p-3 table-container" style="width: 100%;">
-                    <table class="table table-hover grid-table" border="1">
+                    <table class="table table-hover grid-table">
                         <thead>
                         <tr class="table-container-tr">
                             <th scope="col">title</th>
@@ -64,7 +64,8 @@
                         <tbody>
                         <tr th:each="site: ${sitelist}" class="table-container-tr">
                             <td class="grid-cell">
-                                <img th:src="'data:image/png;base64,' + ${site.faviconBase64}" width="16" height="16">[[${site.title}]]
+                                <img th:src="'data:image/png;base64,' + ${site.faviconBase64}" width="16" height="16"
+                                     alt="">[[${site.title}]]
                             </td>
                             <td class="grid-cell"><a th:href="@{(${site.htmlUrl})}">[[${site.htmlUrl}]]</a></td>
                             <td class="grid-cell">[[${site.lastUpdate}]]</td>
