@@ -100,7 +100,7 @@ public class AutoUpdateTask {
                                 siteRepository.updateFeedFaile(site.uuid, code);
                             } catch (Exception e1) {
                                 log.error("URL error", e1);
-                                siteRepository.updateFeedFaile(site.uuid, null);
+                                siteRepository.updateFeedFaile(site.uuid, -1);
                             }
 
                         }
