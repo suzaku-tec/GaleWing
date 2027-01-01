@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="Description" content="Enter your description here"/>
-    <script src="js/stack.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <script th:src="@{/js/stack.js}"></script>
+    <link rel="stylesheet" th:href="@{/style.css}">
     <title>GalwWing</title>
     <title>Title</title>
 </head>
@@ -20,7 +20,7 @@
 
         <!-- サイトバーメニュー -->
         <nav class="sidebar col-md-3" id="sidemenu">
-            <div th:replace="linkMenu"/>
+            <div th:replace="linkMenu"></div>
 
         </nav>
         <!-- サイトバーメニュー -->
