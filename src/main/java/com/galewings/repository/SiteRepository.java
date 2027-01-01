@@ -236,8 +236,8 @@ public class SiteRepository {
         sqlManager.executeUpdate(new ClasspathSqlResource("sql/site/update_feed_success.sql"), param);
     }
 
-    public void updateFeedFaile(String uuid, String errorCode) {
-        Map<String, String> param = Map.of("uuid", uuid, "errorCode", errorCode);
+    public void updateFeedFaile(String uuid, Integer errorCode) {
+        Map<String, Object> param = Map.of("uuid", uuid, "errorCode", errorCode);
         sqlManager.executeUpdate(new ClasspathSqlResource("sql/site/update_feed_faile.sql"), param);
     }
 }

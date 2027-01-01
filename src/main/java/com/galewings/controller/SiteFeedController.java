@@ -248,7 +248,7 @@ public class SiteFeedController {
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             int code = conn.getResponseCode();
             if (code != 200) {
-                siteRepository.updateFeedFaile(site.uuid, Integer.toString(code));
+                siteRepository.updateFeedFaile(site.uuid, code);
             }
 
             log.error("update error.", e);

@@ -127,10 +127,10 @@ class FeedAgentServiceTest {
 
     @Test
     void deleteOldAgentRecommendFeed() {
-        doNothing().when(feedAgentRepository).deleteOldAgentRecommendFeed(anyInt());
+        doNothing().when(feedAgentRepository).deleteOldAgentRecommendFeed();
 
-        feedAgentService.deleteOldAgentRecommendFeed(1);
+        feedAgentService.deleteOldAgentRecommendFeed();
 
-        verify(feedAgentRepository, times(1)).deleteOldAgentRecommendFeed(anyInt());
+        verify(feedAgentRepository, times(1)).deleteOldAgentRecommendFeed();
     }
 }

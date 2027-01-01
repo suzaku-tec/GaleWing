@@ -160,11 +160,11 @@ class FeedAgentRepositoryTest {
 
     @Test
     void testDeleteOldAgentRecommendFeed() {
-        when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
+        when(sqlManager.executeUpdate(any())).thenReturn(0);
 
-        feedAgentRepository.deleteOldAgentRecommendFeed(1);
+        feedAgentRepository.deleteOldAgentRecommendFeed();
 
-        verify(sqlManager, times(1)).executeUpdate(any(), any());
+        verify(sqlManager, times(1)).executeUpdate(any());
     }
 
 }

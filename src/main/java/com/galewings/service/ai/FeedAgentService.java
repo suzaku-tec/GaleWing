@@ -65,7 +65,7 @@ public class FeedAgentService {
         feedAgentRepository.refreshFeed();
     }
 
-    public void deleteOldAgentRecommendFeed(int elapsedDays) {
-        feedAgentRepository.deleteOldAgentRecommendFeed(elapsedDays);
+    public void deleteOldAgentRecommendFeed() {
+        feedAgentRepository.deleteOldAgentRecommendFeed();
     }
 }
