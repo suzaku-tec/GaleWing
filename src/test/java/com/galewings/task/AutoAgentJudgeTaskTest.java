@@ -68,7 +68,7 @@ class AutoAgentJudgeTaskTest {
         Settings settings = new Settings();
         settings.setting = "1";
         when(settingRepository.selectOneFor(any())).thenReturn(settings);
-        doNothing().when(feedAgentService).deleteOldAgentRecommendFeed(anyInt());
+        doNothing().when(feedAgentService).deleteOldAgentRecommendFeed();
         doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
 
         autoAgentJudgeTask.execute();
