@@ -21,76 +21,77 @@ import com.galewings.task.AutoUpdateTask;
 import com.google.common.base.Strings;
 import com.rometools.rome.feed.synd.SyndFeed;
 import com.rometools.rome.io.FeedException;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.validator.routines.UrlValidator;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.select.Elements;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import java.net.URL;
 import java.util.*;
-
-import static java.util.stream.Collectors.toList;
 
 /**
  * SiteFeedController
  */
-@Controller
+@Slf4j
+@RestController
 public class SiteFeedController {
-
-    private static final Logger logger = LoggerFactory.getLogger(SiteFeedController.class);
 
     /**
      * SiteRepository
      */
-    @Autowired
-    private SiteRepository siteRepository;
+    private final SiteRepository siteRepository;
 
     /**
      * FeedRepository
      */
-    @Autowired
-    private FeedRepository feedRepository;
+    private final FeedRepository feedRepository;
 
-    @Autowired
-    private URLService urlService;
+    private final URLService urlService;
 
-    @Autowired
-    private AutoUpdateTask autoUpdateTask;
+    private final AutoUpdateTask autoUpdateTask;
 
-    @Autowired
-    private GwDateService gwDateService;
+    private final GwDateService gwDateService;
 
-    @Autowired
-    private GoogleAlertService googleAlertService;
+    private final GoogleAlertService googleAlertService;
 
-    @Autowired
-    private ViewsRepository viewsRepository;
+    private final ViewsRepository viewsRepository;
 
-    @Autowired
-    private QueueUrlReadAsyncService queueUrlReadAsyncService;
+    private final QueueUrlReadAsyncService queueUrlReadAsyncService;
 
-    @Autowired
-    private TitleTagAnalysisAsyncService titleTagAnalysAsyncService;
+    private final TitleTagAnalysisAsyncService titleTagAnalysAsyncService;
 
-    @Autowired
-    private FeedFactoryService feedFactoryService;
+    private final FeedFactoryService feedFactoryService;
 
-    @Autowired
-    private FunctionCtrlRepository functionCtrlRepository;
+    private final FunctionCtrlRepository functionCtrlRepository;
 
-    @Autowired
-    private RssBridgeService rssBridgeService;
+    private final RssBridgeService rssBridgeService;
 
-    @Autowired
-    private FeedFetchService feedFetchService;
+    private final FeedFetchService feedFetchService;
+
+    @SuppressWarnings("java:S107")
+    public SiteFeedController(SiteRepository siteRepository, FeedRepository feedRepository, URLService urlService, AutoUpdateTask autoUpdateTask, GwDateService gwDateService, GoogleAlertService googleAlertService, ViewsRepository viewsRepository, QueueUrlReadAsyncService queueUrlReadAsyncService, TitleTagAnalysisAsyncService titleTagAnalysAsyncService, FeedFactoryService feedFactoryService, FunctionCtrlRepository functionCtrlRepository, RssBridgeService rssBridgeService, FeedFetchService feedFetchService) {
+        this.siteRepository = siteRepository;
+        this.feedRepository = feedRepository;
+        this.urlService = urlService;
+        this.autoUpdateTask = autoUpdateTask;
+        this.gwDateService = gwDateService;
+        this.googleAlertService = googleAlertService;
+        this.viewsRepository = viewsRepository;
+        this.queueUrlReadAsyncService = queueUrlReadAsyncService;
+        this.titleTagAnalysAsyncService = titleTagAnalysAsyncService;
+        this.feedFactoryService = feedFactoryService;
+        this.functionCtrlRepository = functionCtrlRepository;
+        this.rssBridgeService = rssBridgeService;
+        this.feedFetchService = feedFetchService;
+    }
 
     /**
      * 対象サイトのフィードを取得
@@ -100,7 +101,6 @@ public class SiteFeedController {
      * @throws JsonProcessingException JSON変換失敗
      */
     @GetMapping("/feedlist")
-    @ResponseBody
     public List<Feed> getFeedList(@RequestParam(value = "uuid", required = false) String uuid)
             throws JsonProcessingException {
 
@@ -134,7 +134,6 @@ public class SiteFeedController {
      * @param dto 既読にするページのリンク情報
      */
     @PostMapping(value = "/read")
-    @ResponseBody
     public void readFeed(@RequestBody ReadDto dto) {
         feedRepository.updateReadFeed(dto.getLink());
     }
@@ -148,7 +147,6 @@ public class SiteFeedController {
      * @return 未読数情報リスト
      */
     @PostMapping(value = "/site/countUnread")
-    @ResponseBody
     public List<SiteFeedCount> countUnreadSite(@RequestBody CountUnreadSiteDto dto) {
         if (Objects.isNull(viewsRepository.info(dto.uuid))) {
             return List.of(createUnreadSiteCount(dto.uuid, siteRepository.countSiteUnreadFeed(dto.uuid)));
@@ -182,7 +180,6 @@ public class SiteFeedController {
      * @throws FeedException フィード読み込み失敗
      */
     @PostMapping(value = "/feed/update")
-    @ResponseBody
     public String updateFeed(@RequestBody UpdateFeedDto dto) throws IOException, FeedException {
 
         if (Strings.isNullOrEmpty(dto.getUuid())) {
@@ -218,33 +215,45 @@ public class SiteFeedController {
      * @throws IOException   入力例外
      */
     private String updateFeed(Site site) throws FeedException, IOException {
-        List<Feed> feeds;
-        SyndFeed feed = feedFetchService.fetchFeed(site.xmlUrl);
-        feed.getEntries().stream().filter(syndEntry -> !feedRepository.existFeed(syndEntry.getLink()))
-                .map(syndEntry -> feedFactoryService.create(syndEntry, site.uuid))
-                .filter(f -> gwDateService.isRetainedDateAfter(f.publishedDate))
-                .forEach(f -> {
-                    try {
-                        titleTagAnalysAsyncService.asyncMethod(site, f);
-                    } catch (JsonProcessingException e) {
-                        logger.error("JSON変換失敗", e);
-                    }
-                    feedRepository.insertEntity(f);
-                });
+        try {
 
-        if (!feed.getEntries().isEmpty()) {
-            siteRepository.updateFeedLastUpdateDate(site.uuid, gwDateService.now());
+            SyndFeed feed = feedFetchService.fetchFeed(site.xmlUrl);
+            feed.getEntries().stream().filter(syndEntry -> !feedRepository.existFeed(syndEntry.getLink()))
+                    .map(syndEntry -> feedFactoryService.create(syndEntry, site.uuid))
+                    .filter(f -> gwDateService.isRetainedDateAfter(f.publishedDate))
+                    .forEach(f -> {
+                        try {
+                            titleTagAnalysAsyncService.asyncMethod(site, f);
+                        } catch (JsonProcessingException e) {
+                            log.error("JSON変換失敗", e);
+                        }
+                        feedRepository.insertEntity(f);
+                    });
+
+            if (!feed.getEntries().isEmpty()) {
+                siteRepository.updateFeedSuccess(site.uuid);
+            }
+
+            List<Feed> feeds = feedRepository.getFeed(site.uuid);
+
+            List<SiteFeedCount> siteFeedCounts = siteRepository.getSiteFeedCount();
+            FeedUpdate feedUpdate = new FeedUpdate();
+            feedUpdate.feeds = feeds;
+            feedUpdate.siteFeedCounts = siteFeedCounts;
+
+            ObjectMapper mapper = new ObjectMapper();
+            return mapper.writeValueAsString(feedUpdate);
+        } catch (Exception e) {
+            URL url = URI.create(site.xmlUrl).toURL();
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            int code = conn.getResponseCode();
+            if (code != 200) {
+                siteRepository.updateFeedFaile(site.uuid, Integer.toString(code));
+            }
+
+            log.error("update error.", e);
+            throw e;
         }
-
-        feeds = feedRepository.getFeed(site.uuid);
-
-        List<SiteFeedCount> siteFeedCounts = siteRepository.getSiteFeedCount();
-        FeedUpdate feedUpdate = new FeedUpdate();
-        feedUpdate.feeds = feeds;
-        feedUpdate.siteFeedCounts = siteFeedCounts;
-
-        ObjectMapper mapper = new ObjectMapper();
-        return mapper.writeValueAsString(feedUpdate);
     }
 
     /**
@@ -253,7 +262,6 @@ public class SiteFeedController {
      * @param dto 追加情報
      */
     @PostMapping(value = "/addFeed")
-    @ResponseBody
     @Transactional
     public void addSiteFeed(@RequestBody AddFeedDto dto) {
         String[] schemes = {"http", "https"};
@@ -281,7 +289,6 @@ public class SiteFeedController {
     }
 
     @PostMapping(value = "/readAllShowFeed", consumes = MediaType.APPLICATION_JSON_VALUE)
-    @ResponseBody
     public String readAllShowFeed(
             @RequestBody ReadAllShowFeedDto readAllShowFeedDto)
             throws JsonProcessingException {
@@ -304,16 +311,14 @@ public class SiteFeedController {
     }
 
     @PostMapping(value = "/readListFeed", consumes = MediaType.APPLICATION_JSON_VALUE)
-    @ResponseBody
     public void readListFeed(@RequestBody ReadListFeedDto readListFeedDto) {
-        readListFeedDto.urls.forEach(url -> feedRepository.insertReadListQueue(url));
+        readListFeedDto.urls.forEach(feedRepository::insertReadListQueue);
 
         // 非同期でURL既読処理を流す
         queueUrlReadAsyncService.asyncMethod();
     }
 
     @PostMapping(value = "/relatedLinks")
-    @ResponseBody
     public List<Feed> relatedLinks(@RequestBody RelatedLinksDto dto) {
         return feedRepository.relatedLinks(dto.link, dto.rate);
     }
@@ -326,7 +331,7 @@ public class SiteFeedController {
      */
     private List<String> searchRssUrlList(String link) {
 
-        if (link.endsWith(".rdf") || link.endsWith(".rss")) {
+        if (isRssLink(link)) {
             return List.of(link);
         }
 
@@ -357,14 +362,17 @@ public class SiteFeedController {
                             }
                         }).filter(StringUtils::isNoneBlank)
                         .map(url -> urlService.fixUrl(domain, url)).filter(Optional::isPresent)
-                        .map(Optional::get).collect(
-                                toList());
+                        .map(Optional::get).toList();
             } else {
                 return Collections.emptyList();
             }
         } catch (IOException e) {
             return Collections.emptyList();
         }
+    }
+
+    private boolean isRssLink(String link) {
+        return link.endsWith(".rdf") || link.endsWith(".rss");
     }
 
     /**
@@ -410,10 +418,12 @@ public class SiteFeedController {
                 syndFeed.getEntries().stream().distinct()
                         .map(syndEntry -> feedFactoryService.create(syndEntry, site.uuid))
                         .forEach(feedRepository::insertEntity);
+
+                siteRepository.updateFeedSuccess(site.uuid);
             });
         } catch (Exception e) {
             // 特に何もしない
-            logger.error("追加失敗", e);
+            log.error("追加失敗", e);
         }
     }
 
@@ -444,7 +454,7 @@ public class SiteFeedController {
             });
         } catch (Exception e) {
             // 特に何もしない
-            logger.error("追加失敗", e);
+            log.error("追加失敗", e);
         }
     }
 

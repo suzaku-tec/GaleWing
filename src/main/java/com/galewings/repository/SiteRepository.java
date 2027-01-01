@@ -8,8 +8,7 @@ import com.galewings.service.GwDateService;
 import com.galewings.service.GwDateService.DateFormat;
 import com.miragesql.miragesql.ClasspathSqlResource;
 import com.miragesql.miragesql.SqlManager;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
@@ -21,26 +20,29 @@ import java.util.UUID;
 /**
  * SiteRepository
  */
-@Component
+@Repository
 @Transactional
 public class SiteRepository {
 
     /**
      * SqlManager
      */
-    @Autowired
-    SqlManager sqlManager;
+    private final SqlManager sqlManager;
 
     /**
      * FaviconService
      */
-    @Autowired
-    FaviconService faviconUtil;
+    private final FaviconService faviconUtil;
 
-    @Autowired
-    GwDateService gwDateService;
+    private final GwDateService gwDateService;
 
     private static final String HTML_URL_STR = "htmlUrl";
+
+    public SiteRepository(SqlManager sqlManager, FaviconService faviconUtil, GwDateService gwDateService) {
+        this.sqlManager = sqlManager;
+        this.faviconUtil = faviconUtil;
+        this.gwDateService = gwDateService;
+    }
 
     /**
      * サイト情報取得
@@ -222,5 +224,20 @@ public class SiteRepository {
         Map<String, String> param = new HashMap<>();
         param.put("uuid", uuid);
         return sqlManager.getSingleResult(Integer.class, new ClasspathSqlResource("sql/site/count_site_unread_feed.sql"), param);
+    }
+
+    /**
+     * サイトの更新成功時の情報更新
+     *
+     * @param uuid サイトUUID
+     */
+    public void updateFeedSuccess(String uuid) {
+        Map<String, String> param = Map.of("uuid", uuid);
+        sqlManager.executeUpdate(new ClasspathSqlResource("sql/site/update_feed_success.sql"), param);
+    }
+
+    public void updateFeedFaile(String uuid, String errorCode) {
+        Map<String, String> param = Map.of("uuid", uuid, "errorCode", errorCode);
+        sqlManager.executeUpdate(new ClasspathSqlResource("sql/site/update_feed_faile.sql"), param);
     }
 }

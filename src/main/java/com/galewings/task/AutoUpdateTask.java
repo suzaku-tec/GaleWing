@@ -24,6 +24,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.util.List;
@@ -85,10 +86,22 @@ public class AutoUpdateTask {
                         Optional<SyndFeed> result;
 
                         try {
-                            SyndFeed syndFeed = new SyndFeedInput().build(readUrlToXmlReader(URI.create(site.xmlUrl).toURL()));
+                            URL url = URI.create(site.xmlUrl).toURL();
+                            SyndFeed syndFeed = new SyndFeedInput().build(readUrlToXmlReader(url));
                             result = Optional.ofNullable(syndFeed);
+                            siteRepository.updateFeedSuccess(site.uuid);
                         } catch (Exception e) {
                             result = Optional.empty();
+
+                            try {
+                                URL url = URI.create(site.xmlUrl).toURL();
+                                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                                int code = conn.getResponseCode();
+                                siteRepository.updateFeedFaile(site.uuid, Integer.toString(code));
+                            } catch (Exception e1) {
+                                log.error("URL error", e1);
+                            }
+
                         }
 
                         return result;
@@ -108,10 +121,6 @@ public class AutoUpdateTask {
                                 feedRepository.insertEntity(feed);
                                 insertFeedClassify(feed);
                             });
-
-                    if (!siteFeed.getOptionalSyndFeed().get().getEntries().isEmpty()) {
-                        siteRepository.updateFeedLastUpdateDate(siteFeed.getSite().uuid, gwDateService.now());
-                    }
 
                 });
     }
