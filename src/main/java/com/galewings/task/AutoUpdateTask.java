@@ -97,9 +97,10 @@ public class AutoUpdateTask {
                                 URL url = URI.create(site.xmlUrl).toURL();
                                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                                 int code = conn.getResponseCode();
-                                siteRepository.updateFeedFaile(site.uuid, Integer.toString(code));
+                                siteRepository.updateFeedFail(site.uuid, code);
                             } catch (Exception e1) {
                                 log.error("URL error", e1);
+                                siteRepository.updateFeedFail(site.uuid, -1);
                             }
 
                         }

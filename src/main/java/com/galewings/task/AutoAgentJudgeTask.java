@@ -62,6 +62,8 @@ public class AutoAgentJudgeTask {
         } catch (NumberFormatException nfe) {
             // 削除出来ないだけで無害なので、ログ出して処理続行
             log.error("not setting for 'agent_feed_delete_lapsed_days'", nfe);
+        } catch (Exception e) {
+            log.error("delete agent feed error.", e);
         }
 
         LocalDateTime startDateTime = LocalDateTime.of(LocalDate.now(ZoneId.systemDefault()), LocalTime.MIN);

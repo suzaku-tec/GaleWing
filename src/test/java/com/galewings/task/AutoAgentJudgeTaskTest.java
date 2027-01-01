@@ -76,4 +76,62 @@ class AutoAgentJudgeTaskTest {
         verify(feedRepository, times(1)).selectFeedToRange(any(), any());
         verify(feedAgentService, times(1)).recommendFeed(any(), any(), any(), anyBoolean());
     }
+
+    @Test
+    void executeNumberFormatException() {
+        Feed feed = new Feed();
+        Agent agent = new Agent();
+
+        Feed recomendedFeed = new Feed();
+        recomendedFeed.link = "recommended";
+        RoleProperties.Item item = new RoleProperties.Item("test-code", "test-name");
+
+        when(feedRepository.selectFeedToRange(any(), any())).thenReturn(List.of(feed, recomendedFeed));
+        when(feedAgentService.selectAllAgent()).thenReturn(List.of(agent));
+        when(roleService.findByCode(any())).thenReturn(Optional.of(item));
+        when(feedAgentService.selectInterests(any())).thenReturn(List.of("test-interests"));
+        when(textJudgeService.createState(any(), any(), any(), any())).thenReturn(new HashMap<>());
+        when(textJudgeService.judge(anyMap())).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
+        when(feedAgentService.selectRecommendFeed(any())).thenReturn(List.of(recomendedFeed));
+        Settings settings = new Settings();
+        settings.setting = "1";
+        when(settingRepository.selectOneFor(any())).thenReturn(settings);
+
+        doThrow(new NumberFormatException()).when(feedAgentService).deleteOldAgentRecommendFeed(anyInt());
+        doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
+
+        autoAgentJudgeTask.execute();
+
+        verify(feedRepository, times(1)).selectFeedToRange(any(), any());
+        verify(feedAgentService, times(1)).recommendFeed(any(), any(), any(), anyBoolean());
+    }
+
+    @Test
+    void executeException() {
+        Feed feed = new Feed();
+        Agent agent = new Agent();
+
+        Feed recomendedFeed = new Feed();
+        recomendedFeed.link = "recommended";
+        RoleProperties.Item item = new RoleProperties.Item("test-code", "test-name");
+
+        when(feedRepository.selectFeedToRange(any(), any())).thenReturn(List.of(feed, recomendedFeed));
+        when(feedAgentService.selectAllAgent()).thenReturn(List.of(agent));
+        when(roleService.findByCode(any())).thenReturn(Optional.of(item));
+        when(feedAgentService.selectInterests(any())).thenReturn(List.of("test-interests"));
+        when(textJudgeService.createState(any(), any(), any(), any())).thenReturn(new HashMap<>());
+        when(textJudgeService.judge(anyMap())).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
+        when(feedAgentService.selectRecommendFeed(any())).thenReturn(List.of(recomendedFeed));
+        Settings settings = new Settings();
+        settings.setting = "1";
+        when(settingRepository.selectOneFor(any())).thenReturn(settings);
+        doThrow(new RuntimeException("test")).when(feedAgentService).deleteOldAgentRecommendFeed(anyInt());
+        doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
+
+        autoAgentJudgeTask.execute();
+
+        verify(feedRepository, times(1)).selectFeedToRange(any(), any());
+        verify(feedAgentService, times(1)).recommendFeed(any(), any(), any(), anyBoolean());
+    }
+
 }

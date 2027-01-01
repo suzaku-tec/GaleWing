@@ -8,6 +8,8 @@ import com.galewings.entity.Feed;
 import com.galewings.repository.FeedAgentRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 
@@ -66,6 +68,9 @@ public class FeedAgentService {
     }
 
     public void deleteOldAgentRecommendFeed(int elapsedDays) {
-        feedAgentRepository.deleteOldAgentRecommendFeed(elapsedDays);
+
+        LocalDate limit = LocalDate.now(ZoneId.systemDefault()).minusDays(elapsedDays);
+
+        feedAgentRepository.deleteOldAgentRecommendFeed(limit);
     }
 }

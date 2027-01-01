@@ -13,6 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 
@@ -162,7 +163,7 @@ class FeedAgentRepositoryTest {
     void testDeleteOldAgentRecommendFeed() {
         when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
 
-        feedAgentRepository.deleteOldAgentRecommendFeed(1);
+        feedAgentRepository.deleteOldAgentRecommendFeed(LocalDate.now());
 
         verify(sqlManager, times(1)).executeUpdate(any(), any());
     }
