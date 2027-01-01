@@ -77,6 +77,7 @@ class AutoAgentJudgeTaskTest {
         verify(feedAgentService, times(1)).recommendFeed(any(), any(), any(), anyBoolean());
     }
 
+    @Test
     void executeNumberFormatException() {
         Feed feed = new Feed();
         Agent agent = new Agent();
@@ -105,6 +106,7 @@ class AutoAgentJudgeTaskTest {
         verify(feedAgentService, times(1)).recommendFeed(any(), any(), any(), anyBoolean());
     }
 
+    @Test
     void executeException() {
         Feed feed = new Feed();
         Agent agent = new Agent();
@@ -123,7 +125,7 @@ class AutoAgentJudgeTaskTest {
         Settings settings = new Settings();
         settings.setting = "1";
         when(settingRepository.selectOneFor(any())).thenReturn(settings);
-        doThrow(new Exception("test")).when(feedAgentService).deleteOldAgentRecommendFeed(anyInt());
+        doThrow(new RuntimeException("test")).when(feedAgentService).deleteOldAgentRecommendFeed(anyInt());
         doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
 
         autoAgentJudgeTask.execute();
