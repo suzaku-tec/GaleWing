@@ -19,10 +19,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class SiteRepositoryTest {
@@ -45,7 +44,7 @@ class SiteRepositoryTest {
         when(sqlManager.getSingleResult(any(), any(), any())).thenReturn(testSite);
 
         Site result = siteRepository.getSite("uuid");
-        Assertions.assertEquals(testSite, result);
+        assertEquals(testSite, result);
     }
 
     @Test
@@ -55,7 +54,7 @@ class SiteRepositoryTest {
         when(sqlManager.getResultList(any(), any())).thenReturn(testSiteList);
 
         List<Site> result = siteRepository.getAllSite();
-        Assertions.assertEquals(testSiteList, result);
+        assertEquals(testSiteList, result);
     }
 
     @Test
@@ -66,7 +65,7 @@ class SiteRepositoryTest {
         when(sqlManager.getResultList(any(), any())).thenReturn(testSiteList);
 
         List<SiteFeedCount> result = siteRepository.getSiteFeedCount();
-        Assertions.assertEquals(testSiteList, result);
+        assertEquals(testSiteList, result);
     }
 
     @Test
@@ -77,7 +76,7 @@ class SiteRepositoryTest {
         when(sqlManager.getResultList(any(), any(), any())).thenReturn(testSiteList);
 
         List<SiteFeedCount> result = siteRepository.getSiteFeedCount("link");
-        Assertions.assertEquals(testSiteList, result);
+        assertEquals(testSiteList, result);
     }
 
     @Test
@@ -89,6 +88,8 @@ class SiteRepositoryTest {
         Outline testOutline = new Outline(Collections.emptyMap(), Collections.emptyList());
 
         siteRepository.insertSite(testOutline);
+
+        verify(sqlManager, times(1)).executeUpdate(any(), any());
     }
 
     @Test
@@ -103,14 +104,14 @@ class SiteRepositoryTest {
     void testInsertEntity() {
         when(sqlManager.insertEntity(any())).thenReturn(0);
         int result = siteRepository.insertEntity(new Site());
-        Assertions.assertEquals(0, result);
+        assertEquals(0, result);
     }
 
     @Test
     void testUpdateSiteLastUpdateDate() {
         when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
         int result = siteRepository.updateSiteLastUpdateDate("uuid", "lastUpdateDate");
-        Assertions.assertEquals(0, result);
+        assertEquals(0, result);
     }
 
     @Test
@@ -118,36 +119,36 @@ class SiteRepositoryTest {
         List<Object> testSlfList = List.of(new SiteLastFeedDto());
         when(sqlManager.getResultList(any(), any())).thenReturn(testSlfList);
         List<SiteLastFeedDto> result = siteRepository.selectSiteLastFeed();
-        Assertions.assertEquals(testSlfList, result);
+        assertEquals(testSlfList, result);
     }
 
     @Test
-    public void testUpdateFeedUpdateDateCheckFormatError() {
+    void testUpdateFeedUpdateDateCheckFormatError() {
         when(gwDateService.checkFormatDate(any(), any())).thenReturn(false);
         int result = siteRepository.updateFeedUpdateDate(null, null, null);
-        Assertions.assertEquals(0, result);
+        assertEquals(0, result);
     }
 
     @Test
-    public void testUpdateFeedUpdateDate1() {
+    void testUpdateFeedUpdateDate1() {
         when(gwDateService.checkFormatDate(any(), any())).thenReturn(true);
         when(sqlManager.executeUpdate(any(), any())).thenReturn(1);
 
         int result = siteRepository.updateFeedUpdateDate("test1", "test2", "test3");
-        Assertions.assertEquals(1, result);
+        assertEquals(1, result);
     }
 
     @Test
-    public void testUpdateFeedUpdateDate2() {
+    void testUpdateFeedUpdateDate2() {
         when(gwDateService.checkFormatDate(any(), any())).thenReturn(true);
         when(sqlManager.executeUpdate(any(), any())).thenReturn(2);
 
         int result = siteRepository.updateFeedLastUpdateDate("test1", LocalDate.now());
-        Assertions.assertEquals(2, result);
+        assertEquals(2, result);
     }
 
     @Test
-    public void test_return_0_when_htmlUrl_does_not_exist() {
+    void test_return_0_when_htmlUrl_does_not_exist() {
         // Arrange
         String htmlUrl = "http://example.com";
         int expectedCount = 0;
@@ -159,11 +160,11 @@ class SiteRepositoryTest {
         int actualCount = siteRepository.countSiteForHtmlUrl(htmlUrl);
 
         // Assert
-        Assertions.assertEquals(expectedCount, actualCount);
+        assertEquals(expectedCount, actualCount);
     }
 
     @Test
-    public void test_return_correct_count_when_htmlUrl_exists() {
+    void test_return_correct_count_when_htmlUrl_exists() {
         // Arrange
         String htmlUrl = "http://example.com";
         int expectedCount = 5;
@@ -175,11 +176,11 @@ class SiteRepositoryTest {
         int actualCount = siteRepository.countSiteForHtmlUrl(htmlUrl);
 
         // Assert
-        Assertions.assertEquals(expectedCount, actualCount);
+        assertEquals(expectedCount, actualCount);
     }
 
     @Test
-    public void test_updateSiteIcon() {
+    void test_updateSiteIcon() {
         // Mock the sqlManager.getCount() method to return expectedCount
         when(sqlManager.executeUpdate(any(), any())).thenReturn(1);
 
@@ -197,6 +198,25 @@ class SiteRepositoryTest {
 
         assertEquals(1, result);
     }
+
+    @Test
+    void testUpdateFeedSuccess() {
+        when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
+
+        siteRepository.updateFeedSuccess("test");
+
+        verify(sqlManager, times(1)).executeUpdate(any(), any());
+    }
+
+    @Test
+    void testUpdateFeedFail() {
+        when(sqlManager.executeUpdate(any(), any())).thenReturn(0);
+
+        siteRepository.updateFeedFail("test-uuid", 500);
+
+        verify(sqlManager, times(1)).executeUpdate(any(), any());
+    }
+
 }
 
 //Generated with love by TestMe :) Please report issues and submit feature requests at: http://weirddev.com/forum#!/testme
