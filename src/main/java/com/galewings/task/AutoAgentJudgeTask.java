@@ -6,7 +6,9 @@ import com.galewings.config.role.RoleService;
 import com.galewings.dto.TextJudgeResult;
 import com.galewings.dto.ai.agent.PersonalityDto;
 import com.galewings.entity.Feed;
+import com.galewings.entity.Settings;
 import com.galewings.repository.FeedRepository;
+import com.galewings.repository.SettingRepository;
 import com.galewings.service.ai.FeedAgentService;
 import com.galewings.service.ai.TextJudgeService;
 import com.galewings.util.stream.Result;
@@ -38,23 +40,30 @@ public class AutoAgentJudgeTask {
 
     private final ObjectMapper objectMapper;
 
-    public AutoAgentJudgeTask(FeedRepository feedRepository, TextJudgeService textJudgeService, FeedAgentService feedAgentService, RoleService roleService, ObjectMapper objectMapper) {
+    private final SettingRepository settingRepository;
+
+    public AutoAgentJudgeTask(FeedRepository feedRepository, TextJudgeService textJudgeService, FeedAgentService feedAgentService, RoleService roleService, ObjectMapper objectMapper, SettingRepository settingRepository) {
         this.feedRepository = feedRepository;
         this.textJudgeService = textJudgeService;
         this.feedAgentService = feedAgentService;
         this.roleService = roleService;
         this.objectMapper = objectMapper;
+        this.settingRepository = settingRepository;
     }
 
     @Scheduled(cron = "${update.agent.cron}")
     public void execute() {
         feedAgentService.deleteReadFeed();
 
+        Settings agentFeedDeleteLapsedDays = settingRepository.selectOneFor("agent_feed_delete_lapsed_days");
+        String setting = agentFeedDeleteLapsedDays.setting;
         try {
-            feedAgentService.deleteOldAgentRecommendFeed();
-        } catch (Exception e) {
+            feedAgentService.deleteOldAgentRecommendFeed(Integer.parseInt(setting));
+        } catch (NumberFormatException nfe) {
             // 削除出来ないだけで無害なので、ログ出して処理続行
-            log.error("not setting for 'agent_feed_delete_lapsed_days'", e);
+            log.error("not setting for 'agent_feed_delete_lapsed_days'", nfe);
+        } catch (Exception e) {
+            log.error("delete agent feed error.", e);
         }
 
         LocalDateTime startDateTime = LocalDateTime.of(LocalDate.now(ZoneId.systemDefault()), LocalTime.MIN);

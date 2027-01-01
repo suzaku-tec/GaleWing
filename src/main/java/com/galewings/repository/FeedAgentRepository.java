@@ -7,10 +7,12 @@ import com.galewings.dto.input.AgentInfoDto;
 import com.galewings.entity.Agent;
 import com.galewings.entity.Feed;
 import com.galewings.exception.GaleWingsSystemException;
+import com.galewings.service.GwDateService;
 import com.miragesql.miragesql.ClasspathSqlResource;
 import com.miragesql.miragesql.SqlManager;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -120,7 +122,9 @@ public class FeedAgentRepository {
         sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_refresh_feed.sql"));
     }
 
-    public void deleteOldAgentRecommendFeed() {
-        sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_old_agent_recommend_feed.sql"));
+    public void deleteOldAgentRecommendFeed(LocalDate target) {
+        Map<String, Object> param = new HashMap<>();
+        param.put("elapsedDays", target.format(GwDateService.DateFormat.SQLITE_DATE_FORMAT.dtf));
+        sqlManager.executeUpdate(new ClasspathSqlResource("sql/feedAgent/delete_old_agent_recommend_feed.sql"), param);
     }
 }

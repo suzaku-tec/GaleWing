@@ -5,9 +5,7 @@ import com.galewings.config.role.RoleService;
 import com.galewings.dto.TextJudgeResult;
 import com.galewings.entity.Agent;
 import com.galewings.entity.Feed;
-import com.galewings.entity.Settings;
 import com.galewings.repository.FeedRepository;
-import com.galewings.repository.SettingRepository;
 import com.galewings.service.ai.FeedAgentService;
 import com.galewings.service.ai.TextJudgeService;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,8 +39,6 @@ class AutoAgentJudgeTaskTest {
     @Mock
     RoleService roleService;
 
-    @Mock
-    SettingRepository settingRepository;
 
     @BeforeEach
     void setUp() {
@@ -65,9 +61,7 @@ class AutoAgentJudgeTaskTest {
         when(textJudgeService.createState(any(), any(), any(), any())).thenReturn(new HashMap<>());
         when(textJudgeService.judge(anyMap())).thenReturn(new TextJudgeResult("test", 0.0, 0.0, 0.0, 0.0, 0.0, true));
         when(feedAgentService.selectRecommendFeed(any())).thenReturn(List.of(recomendedFeed));
-        Settings settings = new Settings();
-        settings.setting = "1";
-        when(settingRepository.selectOneFor(any())).thenReturn(settings);
+
         doNothing().when(feedAgentService).deleteOldAgentRecommendFeed();
         doNothing().when(feedAgentService).recommendFeed(any(), any(), any(), anyBoolean());
 
@@ -76,4 +70,5 @@ class AutoAgentJudgeTaskTest {
         verify(feedRepository, times(1)).selectFeedToRange(any(), any());
         verify(feedAgentService, times(1)).recommendFeed(any(), any(), any(), anyBoolean());
     }
+
 }
