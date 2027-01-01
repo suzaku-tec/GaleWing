@@ -6,6 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="Description" content="Enter your description here"/>
     <script th:src="@{/js/trend.js}"></script>
+    <script th:src="@{/js/workspace.js}"></script>
+    <link rel="stylesheet" th:href="@{/workspace.css}">
     <link rel="stylesheet" th:href="@{/style.css}">
     <link rel="stylesheet" th:href="@{/text.css}">
     <link rel="stylesheet" th:href="@{/popup.css}">
@@ -26,15 +28,16 @@
 </head>
 
 <body>
+<!-- ワークスペース -->
+<div th:replace="/menu/workspace"></div>
+
 <!-- 全ページを囲む要素 -->
-<main class="container mw-100" role="main">
-    <div class="row">
+<main class="main-content container-fluid px-0 overflow-hidden">
+    <div class="row g-0 p-0">
         <!-- サイトバーメニュー -->
         <nav class="sidebar col-md-3" id="sidemenu">
             <section class="accordion">
-                <!-- サイドメニュー(Site List) -->
-                <div th:replace="linkMenu"/>
-
+                <div th:replace="menu/toolMenu"></div>
             </section>
         </nav>
         <!-- サイトバーメニュー -->

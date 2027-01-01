@@ -2,52 +2,53 @@
 <html lang="ja" class="h-100" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <meta name="Description" content="Enter your description here"/>
-  <script src="js/stack.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <title>GalwWing</title>
-  <title>Title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="Description" content="Enter your description here"/>
+    <script src="js/stack.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>GalwWing</title>
+    <title>Title</title>
 </head>
 <body>
 
+
 <!-- 全ページを囲む要素 -->
 <main class="container mw-100 mh-100" role="main">
-  <div class="row">
+    <div class="row">
 
-    <!-- サイトバーメニュー -->
-    <nav class="sidebar col-md-3" id="sidemenu">
-      <div th:replace="linkMenu"/>
+        <!-- サイトバーメニュー -->
+        <nav class="sidebar col-md-3" id="sidemenu">
+            <div th:replace="linkMenu"/>
 
-    </nav>
-    <!-- サイトバーメニュー -->
+        </nav>
+        <!-- サイトバーメニュー -->
 
-    <!-- 全ページの右のコンテンツ -->
-    <div class="col-md-9" id="mainContent">
+        <!-- 全ページの右のコンテンツ -->
+        <div class="col-md-9" id="mainContent">
 
-      <!-- トップバー -->
-      <nav class="navbar px-3 bg-light border-bottom shadow-sm">
-        <div class="navbar-brand toggle-menu">
+            <!-- トップバー -->
+            <nav class="navbar px-3 bg-light border-bottom shadow-sm">
+                <div class="navbar-brand toggle-menu">
+                </div>
+            </nav>
+            <!-- トップバー -->
+
+            <!-- 下のコンテンツ -->
+            <div class="content p-3">
+                <div>
+                    <div id="gridLayout" class="contentLayout">
+                        <div id="wrapper"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- 下のコンテンツ -->
+
         </div>
-      </nav>
-      <!-- トップバー -->
-
-      <!-- 下のコンテンツ -->
-      <div class="content p-3">
-        <div>
-          <div id="gridLayout" class="contentLayout">
-            <div id="wrapper"></div>
-          </div>
-        </div>
-      </div>
-      <!-- 下のコンテンツ -->
+        <!-- 全ページの右のコンテンツ -->
 
     </div>
-    <!-- 全ページの右のコンテンツ -->
-
-  </div>
 </main>
 <!-- 全ページを囲む要素 -->
 
