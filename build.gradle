@@ -14,7 +14,7 @@ allprojects {
     ext {
         springVersion = "4.2.0"
         lucene_version = "8.11.4"
-        springdocOpenApiVersion = "2.8.11"
+        springdocOpenApiVersion = "3.3.1"
         sudachi_version = "0.7.5"
         jsoup_version = "1.23.2"
     }

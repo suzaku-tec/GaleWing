@@ -54,6 +54,13 @@ export default class GaleWingGrid {
         setting.outputLog();
         const limit = Number(setting.get('feed_rows'));
 
+
+        if (this.gridApi) {
+            this.gridApi.setGridOption('rowData', data ?? []);
+            this.updatePaginationUI();
+            return;
+        }
+
         console.log('GaleWingGrid setupGrid res.data:', data);
 
         const gridOptions: GridOptions = {
