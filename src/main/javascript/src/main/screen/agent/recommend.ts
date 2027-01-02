@@ -27,7 +27,8 @@ window.addEventListener('load', () => {
     GaleWingApi.getInstance().agentRecommendFeed(agentId).then(response => {
       // Handle the response
       const recommendedFeeds = response.data; // Assuming the API returns an array of recommended feeds
-      GaleWingGrid.getInstance().setupGrid(recommendedFeeds);
+      const grid = GaleWingGrid.getInstance();
+      grid.setupGrid(recommendedFeeds);
     });
 
   });
