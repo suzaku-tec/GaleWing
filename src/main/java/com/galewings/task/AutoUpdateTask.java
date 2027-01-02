@@ -13,6 +13,7 @@ import com.galewings.service.GoogleAlertService;
 import com.galewings.service.GwDateService;
 import com.galewings.service.filter.ClassificationResult;
 import com.galewings.service.filter.GwRuleBasedNewsClassifier;
+import com.galewings.util.stream.Result;
 import com.rometools.rome.feed.synd.SyndFeed;
 import com.rometools.rome.io.SyndFeedInput;
 import com.rometools.rome.io.XmlReader;
@@ -93,15 +94,15 @@ public class AutoUpdateTask {
                         } catch (Exception e) {
                             result = Optional.empty();
 
-                            try {
+                            Result.runCatching(() -> {
                                 URL url = URI.create(site.xmlUrl).toURL();
                                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                                 int code = conn.getResponseCode();
                                 siteRepository.updateFeedFail(site.uuid, code);
-                            } catch (Exception e1) {
-                                log.error("URL error", e1);
+                            }).onFailure(e1 -> {
+                                log.error(e1.getMessage());
                                 siteRepository.updateFeedFail(site.uuid, -1);
-                            }
+                            });
 
                         }
 

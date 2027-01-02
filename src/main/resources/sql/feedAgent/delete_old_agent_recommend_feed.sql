@@ -1,5 +1,5 @@
 DELETE FROM agent_feed af
-WHERE created_at < /*elapsedDays*/30
+WHERE
 exists(
 select * from feed f
 where af.feed_id = f.uuid
